@@ -1,0 +1,220 @@
+\section{Introduction}
+
+This Software Requirements Specification (SRS) document provides a comprehensive description of the Wildlife Monitoring and Poaching Prevention System (WMPPS). It outlines the functional and non-functional requirements, system interfaces, and constraints necessary for the development of this critical wildlife conservation system.
+
+\subsection{Document Purpose}
+
+This Software Requirements Specification (SRS) document provides a complete description of the Wildlife Monitoring and Poaching Prevention System (WMPPS). It describes the functional and non-functional requirements, system interfaces, and constraints for the development of this system.
+
+The intended audience includes:
+\begin{itemize}
+    \item Development team members
+    \item Project managers
+    \item Quality assurance team
+    \item Stakeholders (wildlife conservation authorities)
+    \item End users (rangers, wildlife biologists, system administrators)
+    \item Course instructor and teaching assistants
+\end{itemize}
+
+This document serves as the foundation for system design, implementation, testing, and validation activities throughout the software development lifecycle.
+
+\subsection{Product Scope}
+
+The Wildlife Monitoring and Poaching Prevention System (WMPPS) is a comprehensive software solution designed to address the critical challenge of wildlife conservation and anti-poaching efforts in protected areas.
+
+\textbf{Goals:}
+\begin{itemize}
+    \item Monitor wildlife movement patterns in real-time using GPS collar technology
+    \item Detect and prevent poaching activities through automated alert systems
+    \item Coordinate ranger patrol operations efficiently
+    \item Provide analytics for data-driven conservation decision-making
+    \item Generate comprehensive reports for wildlife management authorities
+\end{itemize}
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Reduced poaching incidents through early detection and rapid response
+    \item Improved ranger response times with real-time location tracking
+    \item Data-driven conservation strategies based on movement patterns and incident trends
+    \item Enhanced wildlife population monitoring capabilities
+    \item Better resource allocation for patrol activities
+    \item Cost-effective wildlife protection compared to traditional methods
+\end{itemize}
+
+\textbf{System Boundaries:}
+\begin{itemize}
+    \item The system will manage wildlife tracking data from GPS collars and IoT sensors
+    \item The system will process camera trap images and acoustic sensor data
+    \item The system will provide web-based and mobile interfaces for rangers and administrators
+    \item The system will NOT manufacture hardware devices (sensors, cameras, collars)
+    \item The system will NOT provide real-time video surveillance (only periodic images)
+    \item The system will NOT provide direct law enforcement capabilities
+\end{itemize}
+
+\subsection{Intended Audience and Document Overview}
+
+This document is intended for multiple stakeholders involved in the WMPPS project:
+
+\textbf{Developers and Technical Team:} Sections 2, 3, and 4 provide detailed technical specifications, functional requirements, and system architecture information necessary for implementation.
+
+\textbf{Project Managers:} Section 2 (Overall Description) and Section 5 (Project Management considerations) provide high-level system overview and project constraints.
+
+\textbf{Quality Assurance and Testing Team:} Section 3 (Specific Requirements) and Section 4 (Non-functional Requirements) define testable requirements and acceptance criteria.
+
+\textbf{Client and Stakeholders:} Section 1 (Introduction) and Section 2 (Overall Description) provide an overview of system capabilities and benefits.
+
+\textbf{Course Instructor and Teaching Assistants:} All sections demonstrate application of SDLC principles, UML modeling, and software engineering best practices.
+
+\textbf{Document Organization:}
+\begin{itemize}
+    \item Section 1: Introduction to the project and document
+    \item Section 2: Overall system description and context
+    \item Section 3: Detailed functional requirements and use cases
+    \item Section 4: Non-functional requirements (performance, security, quality)
+    \item Section 5: Additional requirements and considerations
+    \item Appendices: Data dictionary and project documentation
+\end{itemize}
+
+\subsection{Definitions, Acronyms and Abbreviations}
+
+\begin{longtable}{|p{3cm}|p{11cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Term} & \textbf{Definition} \\
+\hline
+\endhead
+
+WMPPS & Wildlife Monitoring and Poaching Prevention System \\
+\hline
+GPS & Global Positioning System - Satellite-based navigation system \\
+\hline
+IoT & Internet of Things - Network of physical devices with sensors \\
+\hline
+REST & Representational State Transfer - Architectural style for APIs \\
+\hline
+API & Application Programming Interface - Software intermediary \\
+\hline
+GIS & Geographic Information System - System for spatial data \\
+\hline
+UI & User Interface - Visual elements for user interaction \\
+\hline
+SMS & Short Message Service - Text messaging service \\
+\hline
+AI & Artificial Intelligence - Machine intelligence \\
+\hline
+ML & Machine Learning - Subset of AI for pattern recognition \\
+\hline
+SRS & Software Requirements Specification \\
+\hline
+SDLC & Software Development Life Cycle \\
+\hline
+UML & Unified Modeling Language - Standard modeling language \\
+\hline
+Ranger & Wildlife protection personnel who patrol conservation areas \\
+\hline
+Camera Trap & Motion-activated camera for wildlife photography \\
+\hline
+GPS Collar & Tracking device attached to animals for location monitoring \\
+\hline
+Hotspot & Geographic area with high poaching risk \\
+\hline
+Incident & Any suspicious activity or confirmed poaching event \\
+\hline
+Geofence & Virtual boundary in a geographic area \\
+\hline
+Alert & Notification of potential poaching or unusual activity \\
+\hline
+PostGIS & Spatial database extension for PostgreSQL \\
+\hline
+JWT & JSON Web Token - Authentication mechanism \\
+\hline
+RBAC & Role-Based Access Control - Authorization method \\
+\hline
+ACID & Atomicity, Consistency, Isolation, Durability \\
+\hline
+MVC & Model-View-Controller - Architectural pattern \\
+\hline
+ORM & Object-Relational Mapping - Database abstraction \\
+\hline
+\end{longtable}
+
+\subsection{Document Conventions}
+
+This document follows IEEE Std 830-1998 formatting requirements for Software Requirements Specifications.
+
+\textbf{Formatting Conventions:}
+\begin{itemize}
+    \item Font: Arial or similar sans-serif font, size 11-12 points
+    \item Margins: 1 inch on all sides
+    \item Spacing: Single-spaced with space between paragraphs
+    \item Section Numbering: Hierarchical decimal numbering (1.1, 1.1.1, etc.)
+\end{itemize}
+
+\textbf{Requirement Naming Conventions:}
+\begin{itemize}
+    \item Functional Requirements: Prefixed with module acronym (e.g., UM-1 for User Management, WT-1 for Wildlife Tracking)
+    \item Non-Functional Requirements: Prefixed with NFR- followed by category (e.g., NFR-P1 for Performance)
+    \item Use Cases: Prefixed with UC- (e.g., UC-1, UC-2)
+\end{itemize}
+
+\textbf{Priority Designations:}
+\begin{itemize}
+    \item \textbf{High:} Critical for system operation, must be implemented
+    \item \textbf{Medium:} Important but system can function without initially
+    \item \textbf{Low:} Desirable features that can be deferred
+\end{itemize}
+
+\textbf{Special Notations:}
+\begin{itemize}
+    \item \textit{Italicized text} indicates comments or explanatory notes
+    \item \textbf{Bold text} emphasizes important terms or concepts
+    \item Monospaced font indicates code, commands, or technical identifiers
+\end{itemize}
+
+\subsection{References and Acknowledgments}
+
+\textbf{Standards and Guidelines:}
+\begin{enumerate}
+    \item IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications
+    \item UML 1.x Specification, Object Management Group (OMG)
+    \item ISO/IEC 9126 - Software Quality Characteristics
+    \item ISO 9001:2015 - Quality Management Systems
+    \item Agile Software Development Principles, Agile Manifesto
+    \item OWASP Top 10 - Web Application Security Risks
+\end{enumerate}
+
+\textbf{Technical References:}
+\begin{enumerate}
+    \item PostgreSQL 14 Documentation, PostgreSQL Global Development Group
+    \item PostGIS 3.2 Documentation, PostGIS Development Team
+    \item Flask Web Framework Documentation, Pallets Projects
+    \item React.js Documentation, Meta Platforms, Inc.
+    \item Material-UI Component Library Documentation
+    \item Leaflet.js Mapping Library Documentation
+\end{enumerate}
+
+\textbf{Domain Knowledge Resources:}
+\begin{enumerate}
+    \item Wildlife Conservation Society - Best Practices for Wildlife Monitoring
+    \item IUCN (International Union for Conservation of Nature) Guidelines
+    \item WWF (World Wildlife Fund) Anti-Poaching Strategies
+    \item SMART (Spatial Monitoring and Reporting Tool) Conservation Software
+\end{enumerate}
+
+\textbf{Project-Specific Documents:}
+\begin{enumerate}
+    \item WMPPS Architecture Design Document
+    \item WMPPS Database Design Document
+    \item WMPPS Interface Design Document
+    \item WMPPS Test Plan
+    \item WMPPS Project Management Plan (COCOMO Estimation, Risk Management)
+\end{enumerate}
+
+\textbf{Acknowledgments:}
+
+This project was developed as part of the Software Development Life Cycle (SDL) course. We acknowledge the guidance provided by our course instructor and the support of our teaching assistants. Special thanks to wildlife conservation organizations whose published best practices and requirements informed this specification.
+

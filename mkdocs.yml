@@ -1,0 +1,161 @@
+site_name: Wildlife Monitoring and Poaching Prevention System
+site_description: Complete documentation for WMPPS
+site_author: Krrish Choudhary
+site_url: https://wmpps-docs.org
+
+# Repository (Local Project - Not Hosted)
+# repo_name: SDL/WMPPS
+# repo_url: 
+# edit_uri: ""
+
+# Theme configuration
+theme:
+  name: material
+  palette:
+    # Light mode
+    - scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: teal
+      accent: lime
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  
+  icon:
+    repo: fontawesome/brands/github
+  
+  font:
+    text: Roboto
+    code: Roboto Mono
+
+# Extensions
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - meta
+  - md_in_html
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - plantuml_markdown:
+      format: svg
+      alt: UML Diagram
+      title: UML Diagram
+
+# Plugins
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - minify:
+      minify_html: true
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: timeago
+      fallback_to_build_date: true
+
+# Extra CSS and JavaScript
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# Additional configuration
+extra:
+  version:
+    provider: mike
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Krrish2004
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/krrish-choudhary-91b1a8281/
+  analytics:
+    feedback:
+      title: Was this page helpful?
+      ratings:
+        - icon: material/emoticon-happy-outline
+          name: This page was helpful
+          data: 1
+          note: >-
+            Thanks for your feedback!
+        - icon: material/emoticon-sad-outline
+          name: This page could be improved
+          data: 0
+          note: >- 
+            Thanks for your feedback! Help us improve by
+            providing more details.
+
+# Page tree
+nav:
+  - Home: index.md
+  
+  - Requirements Specification:
+      - SRS Document: documentation/01_SRS/SRS_Document.md
+  
+  - UML Diagrams:
+      - Use Case Diagrams: documentation/02_UML_Diagrams/UseCase_Diagrams/system_use_case.md
+      - Class Diagrams: documentation/02_UML_Diagrams/Class_Diagrams/system_class_diagram.md
+      - Sequence Diagrams: documentation/02_UML_Diagrams/Sequence_Diagrams/sequence_diagrams.md
+      - Activity Diagrams: documentation/02_UML_Diagrams/Activity_Diagrams/activity_diagrams.md
+  
+  - Design Documents:
+      - Architecture Design: documentation/03_Design/Architecture_Design.md
+      - Database Design: documentation/03_Design/Database_Design.md
+      - Interface Design: documentation/03_Design/Interface_Design.md
+  
+  - Testing:
+      - Test Plan: documentation/04_Testing/Test_Plan.md
+      - Test Reports: documentation/04_Testing/Test_Reports/
+  
+  - Project Management:
+      - COCOMO Estimation: documentation/05_Project_Management/COCOMO_Estimation.md
+      - Risk Management: documentation/05_Project_Management/Risk_Management.md
+
+# Copyright
+copyright: Copyright &copy; 2025 SDL Project Team - Wildlife Monitoring System
+

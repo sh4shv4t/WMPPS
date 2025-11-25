@@ -1,0 +1,311 @@
+\section{Other Non-functional Requirements}
+
+\subsection{Performance Requirements}
+
+\textbf{NFR-P1: API Response Time}
+\begin{itemize}
+    \item Web pages shall load within 2 seconds under normal load conditions
+    \item API requests shall respond within 500ms at the 95th percentile
+    \item Map rendering shall complete within 3 seconds for displaying 1000 markers
+    \item Real-time alerts shall be delivered to rangers within 10 seconds of detection
+    \item \textbf{Rationale:} Fast response times are critical for timely poaching prevention and user satisfaction
+\end{itemize}
+
+\textbf{NFR-P2: Throughput Capacity}
+\begin{itemize}
+    \item System shall handle 10,000 GPS location updates per hour (approximately 3 updates/second)
+    \item System shall process 500 camera trap images per day with AI analysis
+    \item System shall support 100 concurrent active users without degradation
+    \item Database shall execute geospatial queries in less than 100ms for typical queries
+    \item \textbf{Rationale:} System must scale to support large conservation areas with hundreds of collared animals and multiple rangers
+\end{itemize}
+
+\textbf{NFR-P3: Storage and Capacity}
+\begin{itemize}
+    \item System shall store data for at least 500 animals simultaneously
+    \item System shall maintain 5 years of historical location data
+    \item System shall store up to 100,000 camera trap images (approximately 200GB)
+    \item System shall support 200 registered user accounts
+    \item Database shall efficiently handle tables with millions of location records
+    \item \textbf{Rationale:} Long-term data retention is essential for analyzing trends and patterns
+\end{itemize}
+
+\textbf{NFR-P4: Resource Utilization}
+\begin{itemize}
+    \item Backend application shall use less than 4GB RAM under normal load
+    \item Database queries shall use appropriate indexes to minimize CPU usage
+    \item Image storage shall implement compression (80\% quality JPEG) to reduce space
+    \item API shall implement caching (Redis) for frequently accessed data with TTL of 5-15 minutes
+    \item Background workers shall process tasks efficiently without blocking user requests
+    \item \textbf{Rationale:} Efficient resource usage reduces operational costs and improves system stability
+\end{itemize}
+
+\subsection{Safety and Security Requirements}
+
+\textbf{NFR-S1: Authentication Requirements}
+\begin{itemize}
+    \item All users must authenticate before accessing any system functionality
+    \item Passwords must be hashed using bcrypt with cost factor 12 (minimum)
+    \item Session tokens (JWT) must expire after 30 minutes of inactivity
+    \item Failed login attempts must be limited to 5 attempts, followed by 15-minute account lockout
+    \item Multi-factor authentication (MFA) shall be available for administrator accounts
+    \item \textbf{Rationale:} Strong authentication prevents unauthorized access to sensitive wildlife location data
+\end{itemize}
+
+\textbf{NFR-S2: Authorization and Access Control}
+\begin{itemize}
+    \item Role-based access control (RBAC) must be enforced on all API endpoints
+    \item Sensitive data access (animal locations, incident reports) must be logged in audit trail
+    \item Rangers shall only access data for their assigned geographic areas
+    \item Analysts shall have read-only access to operational data
+    \item Administrators shall have full access with audit logging
+    \item \textbf{Rationale:} Least-privilege access prevents data leakage and insider threats
+\end{itemize}
+
+\textbf{NFR-S3: Data Encryption}
+\begin{itemize}
+    \item All network communication must use TLS 1.3 or higher
+    \item Sensitive data at rest (animal locations, user credentials) must be encrypted using AES-256
+    \item Database connections must be encrypted
+    \item Backup files must be encrypted before storage
+    \item API keys and secrets must be stored in secure environment variables, not in code
+    \item \textbf{Rationale:} Encryption protects sensitive wildlife location data from poachers and unauthorized parties
+\end{itemize}
+
+\textbf{NFR-S4: Privacy and Data Protection}
+\begin{itemize}
+    \item Personally identifiable information (PII) must be protected according to data protection regulations
+    \item Animal location data access must be restricted and logged
+    \item System must comply with applicable data protection regulations (GDPR if applicable)
+    \item Users shall be able to request their own data (data portability)
+    \item Sensitive location data must be anonymized in exported reports when required
+    \item \textbf{Rationale:} Privacy protection builds trust and ensures legal compliance
+\end{itemize}
+
+\textbf{NFR-S5: Input Validation and Security}
+\begin{itemize}
+    \item All user inputs must be validated and sanitized before processing
+    \item SQL injection prevention must be implemented through parameterized queries (ORM)
+    \item Cross-site scripting (XSS) protection must be enforced through output encoding
+    \item Cross-site request forgery (CSRF) tokens must be used for state-changing operations
+    \item File uploads must be validated for type, size, and scanned for malware
+    \item \textbf{Rationale:} Input validation prevents common web application vulnerabilities
+\end{itemize}
+
+\textbf{NFR-S6: Safety Requirements}
+\begin{itemize}
+    \item System must not provide real-time animal locations to untrusted users
+    \item Emergency SOS feature must always be accessible to rangers, even with poor connectivity
+    \item Critical alerts (gunshots, human detection) must have redundant notification channels
+    \item System must detect and alert on GPS collar malfunctions (no data > 4 hours)
+    \item Backup and recovery procedures must be tested quarterly
+    \item \textbf{Rationale:} Safety measures protect both wildlife and ranger personnel
+\end{itemize}
+
+\subsection{Software Quality Attributes}
+
+\subsubsection{Reliability}
+
+\textbf{NFR-Q1: System Availability}
+\begin{itemize}
+    \item System shall maintain 99.5\% uptime excluding planned maintenance (approximately 43.8 hours downtime per year)
+    \item Planned maintenance windows shall be scheduled monthly during low-usage periods
+    \item Critical services (alert delivery, notification) shall have 99.9\% availability
+    \item System shall recover from failures within 1 hour (Recovery Time Objective)
+    \item \textbf{Implementation:} Use redundant servers, health monitoring, automatic failover, and alerting
+\end{itemize}
+
+\textbf{NFR-Q2: Fault Tolerance}
+\begin{itemize}
+    \item System shall continue operating if a non-critical component fails
+    \item Database shall have automatic failover to standby replica
+    \item Message queues shall persist data during service restarts
+    \item Frontend shall handle API failures gracefully with user-friendly error messages
+    \item Ranger mobile app shall operate in offline mode when network unavailable
+    \item \textbf{Implementation:} Implement circuit breakers, retry logic, fallback mechanisms, and graceful degradation
+\end{itemize}
+
+\textbf{NFR-Q3: Data Integrity}
+\begin{itemize}
+    \item All database transactions must be ACID-compliant (Atomicity, Consistency, Isolation, Durability)
+    \item GPS location data must be validated before storage (coordinate bounds, timestamp sanity checks)
+    \item Concurrent data modifications must be handled correctly using optimistic or pessimistic locking
+    \item Data backup integrity must be verified weekly through test restores
+    \item \textbf{Implementation:} Use PostgreSQL transactions, validation functions, database constraints, and backup verification scripts
+\end{itemize}
+
+\textbf{NFR-Q4: Recoverability}
+\begin{itemize}
+    \item System shall provide automated daily backups of database
+    \item Recovery Point Objective (RPO): 24 hours maximum data loss
+    \item Recovery Time Objective (RTO): 4 hours to restore service
+    \item Backup restoration procedures must be documented and tested
+    \item Database backups shall be stored in geographically separate location
+    \item \textbf{Implementation:} Automated backup scripts, offsite backup storage, documented recovery procedures, regular recovery drills
+\end{itemize}
+
+\subsubsection{Usability}
+
+\textbf{NFR-Q5: User Interface Design}
+\begin{itemize}
+    \item UI shall follow Material Design guidelines for consistency
+    \item Interface shall be intuitive for users with basic computer skills (minimal training required)
+    \item Critical actions (alert response, emergency SOS) shall be prominently displayed
+    \item Color scheme shall be accessible and meet WCAG 2.1 AA compliance
+    \item Error messages shall be clear, actionable, and non-technical
+    \item \textbf{Implementation:} Use Material-UI component library, conduct usability testing, implement accessibility features
+\end{itemize}
+
+\textbf{NFR-Q6: Responsive Design}
+\begin{itemize}
+    \item Application shall be fully responsive (desktop, tablet, mobile screen sizes)
+    \item Mobile interface shall be optimized for field use with large touch targets
+    \item Touch targets shall be at least 44x44 pixels for accessibility
+    \item Maps shall support touch gestures (pinch-to-zoom, pan)
+    \item Mobile app shall work in portrait and landscape orientations
+    \item \textbf{Implementation:} Use responsive CSS frameworks, test on multiple devices, implement touch-optimized controls
+\end{itemize}
+
+\textbf{NFR-Q7: Learnability}
+\begin{itemize}
+    \item New users shall be able to perform basic tasks within 30 minutes of training
+    \item System shall provide contextual help and tooltips for complex features
+    \item Admin panel shall include links to documentation
+    \item Error messages shall be informative and guide users toward resolution
+    \item Common tasks shall require minimal clicks (3-click rule)
+    \item \textbf{Implementation:} Create user documentation, implement tooltip system, conduct user training sessions
+\end{itemize}
+
+\textbf{NFR-Q8: Internationalization}
+\begin{itemize}
+    \item System shall support multiple languages (English, Swahili, French) through i18n framework
+    \item Date/time formats shall adapt to user locale
+    \item Units (distance, temperature) shall be configurable (metric/imperial)
+    \item Right-to-left (RTL) language support shall be considered in design
+    \item Currency and number formatting shall respect locale settings
+    \item \textbf{Implementation:} Use i18n library (React-i18next), externalize all strings, support locale preferences
+\end{itemize}
+
+\subsubsection{Maintainability}
+
+\textbf{NFR-Q9: Code Quality Standards}
+\begin{itemize}
+    \item Python code shall follow PEP 8 style guidelines (enforced by linters)
+    \item JavaScript code shall follow ESLint standard configuration
+    \item Functions shall have cyclomatic complexity less than 10
+    \item Code coverage shall exceed 80\% for unit tests
+    \item Code shall be well-documented with docstrings and comments
+    \item \textbf{Implementation:} Use automated linters (flake8, ESLint), code review processes, enforce in CI/CD pipeline
+\end{itemize}
+
+\textbf{NFR-Q10: Modularity and Architecture}
+\begin{itemize}
+    \item System shall follow layered MVC architecture pattern
+    \item Components shall have loose coupling and high cohesion
+    \item Business logic shall be separated from presentation logic
+    \item Database access shall use ORM (SQLAlchemy) not raw SQL
+    \item API shall be RESTful and follow REST principles
+    \item \textbf{Implementation:} Use service layer pattern, dependency injection, clear separation of concerns
+\end{itemize}
+
+\textbf{NFR-Q11: Extensibility and Adaptability}
+\begin{itemize}
+    \item System shall support adding new sensor types without code changes (configuration-based)
+    \item Alert rules shall be configurable without requiring code deployment
+    \item New user roles can be added through configuration
+    \item API shall be versioned (e.g., /api/v1/) for backward compatibility
+    \item Plugin architecture shall allow adding custom report templates
+    \item \textbf{Implementation:} Design for extensibility, use strategy pattern for algorithms, configuration-driven behavior
+\end{itemize}
+
+\textbf{NFR-Q12: Testability}
+\begin{itemize}
+    \item Unit tests shall exist for all business logic functions
+    \item Integration tests shall cover all API endpoints
+    \item Test data shall be generated using factories/fixtures for consistency
+    \item CI/CD pipeline shall run tests automatically on each commit
+    \item Database migrations shall be tested before production deployment
+    \item \textbf{Implementation:} Use pytest (Python), Jest (JavaScript), test fixtures, mocking frameworks, automated CI/CD
+\end{itemize}
+
+\subsubsection{Portability}
+
+\textbf{NFR-Q13: Platform Independence}
+\begin{itemize}
+    \item Backend shall run on Linux (Ubuntu 20.04+, CentOS 8+)
+    \item Frontend shall work on Windows, macOS, and Linux
+    \item System shall be containerized using Docker for consistent deployment
+    \item Database shall use PostgreSQL 14+ (portable across platforms)
+    \item No platform-specific dependencies should be used
+    \item \textbf{Implementation:} Use Docker, avoid platform-specific code, test on multiple platforms
+\end{itemize}
+
+\textbf{NFR-Q14: Browser Compatibility}
+\begin{itemize}
+    \item System shall support Chrome v90+, Firefox v88+, Safari v14+, Edge v90+
+    \item Progressive Web App (PWA) capabilities for mobile access
+    \item Graceful degradation for older browsers with warning message
+    \item No browser-specific JavaScript or CSS should be used
+    \item \textbf{Implementation:} Use standard web APIs, polyfills for compatibility, cross-browser testing
+\end{itemize}
+
+\textbf{NFR-Q15: Scalability}
+\begin{itemize}
+    \item System architecture shall support horizontal scaling (add more servers)
+    \item Database shall support read replicas for load distribution
+    \item Backend services shall be stateless for easy horizontal scaling
+    \item Static assets shall be served through CDN for global distribution
+    \item Load balancer shall distribute traffic across multiple application instances
+    \item \textbf{Implementation:} Stateless design, database replication, load balancing (Nginx), CDN integration
+\end{itemize}
+
+\subsubsection{Compliance}
+
+\textbf{NFR-Q16: Standards Compliance}
+\begin{itemize}
+    \item Software development shall follow IEEE 830 standards for SRS documentation
+    \item Code shall adhere to SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion)
+    \item API design shall follow REST architectural constraints (stateless, client-server, cacheable, layered system)
+    \item Version control shall use semantic versioning (MAJOR.MINOR.PATCH)
+    \item \textbf{Implementation:} Follow established software engineering principles and best practices
+\end{itemize}
+
+\textbf{NFR-Q17: Regulatory Compliance}
+\begin{itemize}
+    \item System shall comply with wildlife data protection regulations
+    \item Audit logs shall be maintained for 7 years for compliance purposes
+    \item Data retention policies shall be configurable based on regulatory requirements
+    \item System shall support GDPR requirements if applicable (data access, deletion, portability)
+    \item Export control regulations shall be considered for sensitive wildlife location data
+    \item \textbf{Implementation:} Implement audit logging, data retention policies, user data access features
+\end{itemize}
+
+\subsection{Documentation Requirements}
+
+\textbf{NFR-D1: System Documentation}
+\begin{itemize}
+    \item Comprehensive system architecture documentation
+    \item Database schema documentation with entity relationship diagrams
+    \item API documentation using OpenAPI/Swagger specification
+    \item Deployment and infrastructure documentation
+    \item Security and backup procedures documentation
+\end{itemize}
+
+\textbf{NFR-D2: User Documentation}
+\begin{itemize}
+    \item User manuals for each role (Ranger, Dispatcher, Analyst, Administrator)
+    \item Quick start guides with screenshots
+    \item FAQ and troubleshooting guides
+    \item Video tutorials for key workflows
+    \item In-app help system with contextual assistance
+\end{itemize}
+
+\textbf{NFR-D3: Developer Documentation}
+\begin{itemize}
+    \item Code comments and docstrings for all modules
+    \item Development environment setup guide
+    \item Contributing guidelines for future developers
+    \item Testing procedures and test data setup
+    \item CI/CD pipeline documentation
+\end{itemize}
+

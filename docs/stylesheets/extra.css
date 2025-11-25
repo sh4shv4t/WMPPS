@@ -1,0 +1,427 @@
+/* ============================================
+   WMPPS Documentation - Custom Styles
+   ============================================ */
+
+/* Color Variables */
+:root {
+    --md-primary-fg-color: #2e7d32;
+    --md-primary-fg-color--dark: #1b5e20;
+    --md-accent-fg-color: #8bc34a;
+    --wildlife-green: #2e7d32;
+    --wildlife-light-green: #66bb6a;
+    --wildlife-gold: #ffa726;
+}
+
+/* Dark mode colors */
+[data-md-color-scheme="slate"] {
+    --md-primary-fg-color: #4caf50;
+    --md-accent-fg-color: #8bc34a;
+}
+
+/* ============================================
+   IMPROVED HEADER & NAVIGATION
+   ============================================ */
+
+.md-header {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.md-header__title {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.md-tabs {
+    background: linear-gradient(135deg, var(--wildlife-green) 0%, var(--wildlife-light-green) 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.md-tabs__link {
+    font-weight: 500;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+.md-tabs__link:hover {
+    opacity: 1;
+    background-color: rgba(255,255,255,0.1);
+}
+
+.md-tabs__link--active {
+    opacity: 1;
+    border-bottom: 3px solid white;
+}
+
+/* ============================================
+   CONTENT IMPROVEMENTS
+   ============================================ */
+
+.md-typeset {
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.md-typeset h1 {
+    font-weight: 600;
+    color: var(--wildlife-green);
+    border-bottom: 3px solid var(--md-accent-fg-color);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.md-typeset h2 {
+    font-weight: 600;
+    color: var(--wildlife-green);
+    border-left: 4px solid var(--md-accent-fg-color);
+    padding-left: 1rem;
+    margin-top: 2rem;
+}
+
+.md-typeset h3 {
+    font-weight: 500;
+    color: #424242;
+    margin-top: 1.5rem;
+}
+
+.md-typeset h4 {
+    font-weight: 500;
+    color: #616161;
+    margin-top: 1rem;
+}
+
+/* ============================================
+   ENHANCED TABLES
+   ============================================ */
+
+.md-typeset table:not([class]) {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5em 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.md-typeset table:not([class]) thead {
+    background: linear-gradient(135deg, var(--wildlife-green) 0%, var(--wildlife-light-green) 100%);
+    color: white;
+}
+
+.md-typeset table:not([class]) th {
+    font-weight: 600;
+    padding: 16px;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.md-typeset table:not([class]) td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+    background-color: rgba(46, 125, 50, 0.05);
+    transition: background-color 0.2s ease;
+}
+
+.md-typeset table:not([class]) tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Striped table rows */
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+
+.md-typeset code {
+    background-color: #f5f5f5;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 0.85em;
+    color: #c7254e;
+}
+
+.md-typeset pre {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.md-typeset .highlight {
+    border-radius: 8px;
+}
+
+/* ============================================
+   LINKS & BUTTONS
+   ============================================ */
+
+.md-typeset a {
+    color: var(--wildlife-green);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.md-typeset a:hover {
+    color: var(--wildlife-light-green);
+    border-bottom-color: var(--wildlife-light-green);
+}
+
+.md-typeset a:focus {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   CARDS & PANELS
+   ============================================ */
+
+.md-typeset .admonition {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 4px solid var(--md-accent-fg-color);
+}
+
+/* ============================================
+   SIDEBAR IMPROVEMENTS
+   ============================================ */
+
+.md-sidebar {
+    width: 14rem;
+}
+
+.md-nav__link--active {
+    color: var(--wildlife-green);
+    font-weight: 600;
+}
+
+.md-nav__link:hover {
+    color: var(--wildlife-light-green);
+}
+
+/* ============================================
+   HOMEPAGE ENHANCEMENTS
+   ============================================ */
+
+/* Quick navigation section */
+.md-typeset h3:has(+ ul) {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid var(--wildlife-green);
+    margin-bottom: 1rem;
+}
+
+/* List styling for quick navigation */
+.md-typeset ul:not([class]) {
+    list-style: none;
+    padding-left: 0;
+}
+
+.md-typeset ul:not([class]) li {
+    padding: 8px 0;
+    padding-left: 2rem;
+    position: relative;
+}
+
+.md-typeset ul:not([class]) li::before {
+    content: "→";
+    position: absolute;
+    left: 0.5rem;
+    color: var(--wildlife-green);
+    font-weight: bold;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.md-footer {
+    background: linear-gradient(135deg, var(--wildlife-green) 0%, var(--wildlife-light-green) 100%);
+}
+
+.md-footer-meta {
+    background-color: rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media screen and (max-width: 76.1875em) {
+    .md-sidebar {
+        width: 12rem;
+    }
+}
+
+@media screen and (max-width: 60em) {
+    .md-typeset {
+        font-size: 0.85rem;
+    }
+    
+    .md-typeset h1 {
+        font-size: 1.8rem;
+    }
+    
+    .md-typeset h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ============================================
+   DIAGRAMS & IMAGES
+   ============================================ */
+
+.md-typeset img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 1rem 0;
+}
+
+/* PlantUML diagram styling */
+img[src*="plantuml"] {
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    background: white;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+.md-sidebar__scrollwrap::-webkit-scrollbar {
+    width: 8px;
+}
+
+.md-sidebar__scrollwrap::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+    background: var(--wildlife-green);
+    border-radius: 4px;
+}
+
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
+    background: var(--wildlife-light-green);
+}
+
+/* ============================================
+   TABLE OF CONTENTS
+   ============================================ */
+
+.md-nav--secondary .md-nav__link--active {
+    border-left: 3px solid var(--wildlife-green);
+    padding-left: 0.6rem !important;
+}
+
+/* ============================================
+   SEARCH IMPROVEMENTS
+   ============================================ */
+
+.md-search__input {
+    border-radius: 24px;
+}
+
+.md-search__input::placeholder {
+    color: rgba(0,0,0,0.54);
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .md-header,
+    .md-footer,
+    .md-sidebar,
+    .md-nav--primary,
+    .md-top {
+        display: none !important;
+    }
+    
+    .md-content {
+        margin: 0;
+        padding: 0;
+    }
+    
+    .md-typeset a {
+        color: #000;
+        text-decoration: underline;
+    }
+    
+    .md-typeset table {
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.md-typeset :focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Skip to content link */
+.md-skip {
+    background-color: var(--wildlife-green);
+    color: white;
+    font-weight: 600;
+}
+
+/* ============================================
+   LOADING ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.md-content__inner {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================
+   CUSTOM BADGES
+   ============================================ */
+
+.md-typeset .badge {
+    display: inline-block;
+    padding: 0.25em 0.6em;
+    font-size: 0.85em;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: var(--wildlife-green);
+    color: white;
+    margin: 0 0.25em;
+}
+
+/* ============================================
+   BACK TO TOP BUTTON
+   ============================================ */
+
+.md-top {
+    background-color: var(--wildlife-green);
+    transition: all 0.3s ease;
+}
+
+.md-top:hover {
+    background-color: var(--wildlife-light-green);
+    transform: scale(1.1);
+}

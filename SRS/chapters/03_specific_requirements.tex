@@ -1,0 +1,826 @@
+\section{Specific Requirements}
+
+\subsection{External Interface Requirements}
+
+\subsubsection{User Interfaces}
+
+The WMPPS provides multiple user interfaces tailored to different user roles and contexts:
+
+\textbf{UI-1: Web Dashboard Interface}
+\begin{itemize}
+    \item Interactive map view showing animal locations and ranger positions
+    \item Alert panel with priority indicators and status badges
+    \item Quick statistics panel (active animals, pending alerts, rangers on duty)
+    \item Recent activity feed with real-time updates
+    \item Navigation menu for accessing all system functions
+    \item Responsive design adapting to desktop, tablet, and mobile screens
+    \item Dark mode support for reduced eye strain
+\end{itemize}
+
+\textbf{UI-2: Alert Management Interface}
+\begin{itemize}
+    \item Alert list with filters (status, priority, type, date range)
+    \item Alert detail view with map location and source information
+    \item Assignment controls for dispatcher role
+    \item Status update controls with workflow buttons
+    \item Resolution form with evidence upload capability
+    \item Timeline view of alert lifecycle
+\end{itemize}
+
+\textbf{UI-3: Wildlife Tracking Interface}
+\begin{itemize}
+    \item Interactive map with animal markers (color-coded by species)
+    \item Animal list with search and filter capabilities
+    \item Animal profile view (details, photo, health status, history)
+    \item Movement history timeline with playback controls
+    \item Geofence visualization on map
+    \item Export data controls
+\end{itemize}
+
+\textbf{UI-4: Analytics Dashboard}
+\begin{itemize}
+    \item Charts and graphs for various metrics (line, bar, pie charts)
+    \item Date range selectors with presets (today, week, month, custom)
+    \item Customizable widgets arrangement
+    \item Export functionality (PDF, Excel, CSV)
+    \item Drill-down capability for detailed analysis
+\end{itemize}
+
+\textbf{UI-5: Mobile Ranger Interface}
+\begin{itemize}
+    \item Simplified navigation optimized for field use
+    \item Large touch-friendly buttons (minimum 44x44 pixels)
+    \item Offline mode with synchronization when online
+    \item Quick alert response actions (accept, decline, arrived, resolve)
+    \item Camera integration for evidence capture
+    \item GPS location sharing toggle
+    \item Emergency SOS button
+\end{itemize}
+
+\textbf{UI-6: Admin Panel}
+\begin{itemize}
+    \item User management table (list, create, edit, delete operations)
+    \item System configuration forms with validation
+    \item Camera trap registration and management interface
+    \item Audit log viewer with search and filter
+    \item Database backup/restore controls
+    \item System monitoring dashboard (CPU, memory, disk, API metrics)
+\end{itemize}
+
+\subsubsection{Hardware Interfaces}
+
+\textbf{HW-1: GPS Collar Interface}
+\begin{itemize}
+    \item \textbf{Protocol:} GPRS/Satellite (varies by manufacturer)
+    \item \textbf{Data Format:} NMEA 0183 or proprietary binary format
+    \item \textbf{Transmission Frequency:} Every 15-30 minutes (configurable)
+    \item \textbf{Data Fields:} Device ID, Latitude, Longitude, Altitude, Speed, Heading, Timestamp, Battery Level, Temperature
+    \item \textbf{Communication:} One-way (collar to server) or two-way for advanced models
+    \item \textbf{Error Handling:} Retry mechanism for failed transmissions, local buffering on collar
+\end{itemize}
+
+\textbf{HW-2: Camera Trap Interface}
+\begin{itemize}
+    \item \textbf{Protocol:} HTTP/HTTPS over WiFi or Cellular
+    \item \textbf{Data Format:} JPEG images with EXIF metadata
+    \item \textbf{Trigger:} Motion detection or scheduled capture
+    \item \textbf{Upload:} Batch upload when connectivity available
+    \item \textbf{Metadata:} Camera ID, timestamp, GPS coordinates, temperature, battery level
+    \item \textbf{Image Resolution:} Configurable (recommended: 3-5 megapixels)
+\end{itemize}
+
+\textbf{HW-3: Acoustic Sensor Interface}
+\begin{itemize}
+    \item \textbf{Protocol:} MQTT over TCP/IP or HTTP POST
+    \item \textbf{Data Format:} Audio clips (WAV/MP3) or detection events (JSON)
+    \item \textbf{Trigger:} Sound threshold exceeded (configurable dB level)
+    \item \textbf{Processing:} Edge processing for gunshot detection before transmission
+    \item \textbf{Sampling Rate:} Minimum 16kHz for audio quality
+\end{itemize}
+
+\textbf{HW-4: IoT Sensor Network}
+\begin{itemize}
+    \item \textbf{Protocol:} LoRaWAN or Zigbee for low-power, long-range communication
+    \item \textbf{Data Format:} JSON payload via gateway aggregation
+    \item \textbf{Sensor Types:} Motion sensors, temperature, humidity, light sensors
+    \item \textbf{Gateway:} Data aggregation and forwarding to backend via cellular or WiFi
+    \item \textbf{Power:} Battery or solar-powered with low-power protocols
+\end{itemize}
+
+\subsubsection{Software Interfaces}
+
+\textbf{SW-1: Database Interface (PostgreSQL with PostGIS)}
+\begin{itemize}
+    \item \textbf{System:} PostgreSQL 14+ with PostGIS 3.2+ extension
+    \item \textbf{Access Method:} SQLAlchemy ORM (Python)
+    \item \textbf{Connection Pooling:} Maximum 20 connections per application instance
+    \item \textbf{Migrations:} Alembic migration tool for schema versioning
+    \item \textbf{Spatial Functions:} PostGIS for geospatial queries (ST\_Contains, ST\_Distance, etc.)
+\end{itemize}
+
+\textbf{SW-2: Cache Interface (Redis)}
+\begin{itemize}
+    \item \textbf{System:} Redis 6+
+    \item \textbf{Purpose:} Session storage, API response caching, real-time data
+    \item \textbf{Data Format:} Key-value pairs with JSON serialization
+    \item \textbf{Expiration:} Configurable TTL per cache key
+    \item \textbf{Access Pattern:} Cache-aside pattern for API responses
+\end{itemize}
+
+\textbf{SW-3: Message Queue Interface (RabbitMQ - Optional)}
+\begin{itemize}
+    \item \textbf{System:} RabbitMQ for asynchronous task processing
+    \item \textbf{Purpose:} Image analysis queue, alert notification queue
+    \item \textbf{Pattern:} Work queue with multiple consumers
+    \item \textbf{Persistence:} Messages persisted to disk for reliability
+\end{itemize}
+
+\textbf{SW-4: SMS Gateway Interface}
+\begin{itemize}
+    \item \textbf{Service:} Twilio API or equivalent SMS gateway
+    \item \textbf{Protocol:} REST API over HTTPS
+    \item \textbf{Authentication:} API key authentication
+    \item \textbf{Rate Limiting:} As per service provider limits
+    \item \textbf{Delivery Status:} Webhook callbacks for delivery confirmation
+\end{itemize}
+
+\textbf{SW-5: Email Service Interface}
+\begin{itemize}
+    \item \textbf{Protocol:} SMTP or API-based (SendGrid, Mailgun)
+    \item \textbf{Purpose:} Alert notifications, password resets, report delivery
+    \item \textbf{Templates:} HTML email templates with placeholders
+    \item \textbf{Attachments:} Support for PDF reports and images
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+This section details the specific functional requirements organized by major system modules.
+
+\subsubsection{User Management (UM)}
+
+\textbf{UM-1: User Registration}
+\begin{itemize}
+    \item \textbf{Description:} System shall allow administrators to register new users
+    \item \textbf{Inputs:} Email, password, full name, role, contact number (optional)
+    \item \textbf{Processing:} Validate email format, check uniqueness, hash password using bcrypt, create user account
+    \item \textbf{Output:} User account created, confirmation email sent to user
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{UM-2: User Authentication}
+\begin{itemize}
+    \item \textbf{Description:} System shall authenticate users using email and password
+    \item \textbf{Inputs:} Email address, password
+    \item \textbf{Processing:} Verify credentials against database, check account status, generate JWT token
+    \item \textbf{Output:} Authentication token (JWT), user profile data, session created
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{UM-3: Role-Based Access Control}
+\begin{itemize}
+    \item \textbf{Description:} System shall restrict access based on user roles
+    \item \textbf{Roles:} Admin, Manager, Ranger, Analyst, Viewer
+    \item \textbf{Processing:} Check user role before allowing access to features, enforce permissions
+    \item \textbf{Output:} Access granted or denied with appropriate message
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{UM-4: Password Reset}
+\begin{itemize}
+    \item \textbf{Description:} System shall allow users to reset forgotten passwords
+    \item \textbf{Inputs:} Email address
+    \item \textbf{Processing:} Generate secure token, send reset link via email, verify token, update password
+    \item \textbf{Output:} Password updated successfully, confirmation message
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{UM-5: User Profile Management}
+\begin{itemize}
+    \item \textbf{Description:} Users shall be able to update their profile information
+    \item \textbf{Inputs:} Full name, contact number, profile image, preferences
+    \item \textbf{Processing:} Validate input data, update user record in database
+    \item \textbf{Output:} Profile updated confirmation message
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\subsubsection{Wildlife Tracking (WT)}
+
+\textbf{WT-1: GPS Data Ingestion}
+\begin{itemize}
+    \item \textbf{Description:} System shall receive GPS location data from collars
+    \item \textbf{Inputs:} Animal ID, latitude, longitude, timestamp, altitude, accuracy, speed, battery level
+    \item \textbf{Processing:} Parse data format, validate coordinates, store in database with spatial indexing
+    \item \textbf{Output:} Location record saved, acknowledgment sent to collar (if two-way)
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{WT-2: Real-Time Location Display}
+\begin{itemize}
+    \item \textbf{Description:} System shall display animal locations on interactive map
+    \item \textbf{Inputs:} Animal ID filter, species filter, time range filter
+    \item \textbf{Processing:} Query latest locations from database, render on map with markers
+    \item \textbf{Output:} Map with animal positions, species icons, last update timestamp
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{WT-3: Movement History}
+\begin{itemize}
+    \item \textbf{Description:} System shall show historical movement paths
+    \item \textbf{Inputs:} Animal ID, start date, end date
+    \item \textbf{Processing:} Retrieve location history, generate path polyline
+    \item \textbf{Output:} Movement trail displayed on map with chronological markers
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{WT-4: Geofencing}
+\begin{itemize}
+    \item \textbf{Description:} System shall alert when animals leave designated zones
+    \item \textbf{Inputs:} Geofence boundaries (polygon), animal locations
+    \item \textbf{Processing:} Check if location is outside boundary using PostGIS ST\_Contains, trigger alert
+    \item \textbf{Output:} Boundary violation alert generated with location details
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{WT-5: Animal Profile Management}
+\begin{itemize}
+    \item \textbf{Description:} System shall maintain animal profiles
+    \item \textbf{Inputs:} Species, age, sex, collar ID, health status, photo, notes
+    \item \textbf{Processing:} Store and retrieve animal information, link to GPS locations
+    \item \textbf{Output:} Animal database with searchable profiles
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\subsubsection{Poaching Detection (PD)}
+
+\textbf{PD-1: Camera Trap Image Processing}
+\begin{itemize}
+    \item \textbf{Description:} System shall process uploaded camera trap images
+    \item \textbf{Inputs:} Image file (JPEG), camera ID, timestamp, GPS coordinates
+    \item \textbf{Processing:} Store image in file system, extract EXIF metadata, queue for AI analysis
+    \item \textbf{Output:} Image stored, database record created, analysis queued
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{PD-2: Human Detection in Images}
+\begin{itemize}
+    \item \textbf{Description:} System shall detect human presence in camera images
+    \item \textbf{Inputs:} Camera trap image
+    \item \textbf{Processing:} Run AI/ML object detection model, identify humans, weapons, vehicles
+    \item \textbf{Output:} Detection results with confidence scores, bounding boxes
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{PD-3: Acoustic Gunshot Detection}
+\begin{itemize}
+    \item \textbf{Description:} System shall detect gunshot sounds from acoustic sensors
+    \item \textbf{Inputs:} Audio data or detection event from acoustic sensor
+    \item \textbf{Processing:} Analyze audio signature, identify gunshot patterns using ML
+    \item \textbf{Output:} Gunshot detection alert with sensor location and timestamp
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{PD-4: Movement Anomaly Detection}
+\begin{itemize}
+    \item \textbf{Description:} System shall identify unusual animal movement patterns
+    \item \textbf{Inputs:} GPS location stream, historical movement data
+    \item \textbf{Processing:} Compare current movement with normal patterns, detect anomalies (rapid movement, sudden stop, erratic behavior)
+    \item \textbf{Output:} Anomaly alert (e.g., "rapid movement detected - possible pursuit")
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{PD-5: Incident Recording}
+\begin{itemize}
+    \item \textbf{Description:} System shall record confirmed poaching incidents
+    \item \textbf{Inputs:} Incident type, location, time, description, severity, evidence files
+    \item \textbf{Processing:} Store incident details, link to related alerts, maintain evidence chain of custody
+    \item \textbf{Output:} Incident record created with unique ID
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\subsubsection{Alert Management (AM)}
+
+\textbf{AM-1: Alert Generation}
+\begin{itemize}
+    \item \textbf{Description:} System shall automatically generate alerts
+    \item \textbf{Inputs:} Detection events (human presence, gunshot, geofence breach, movement anomaly)
+    \item \textbf{Processing:} Create alert with type, location, severity, source information, timestamp
+    \item \textbf{Output:} Alert created in database with status "new"
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{AM-2: Alert Prioritization}
+\begin{itemize}
+    \item \textbf{Description:} System shall prioritize alerts by severity
+    \item \textbf{Levels:} Critical, High, Medium, Low
+    \item \textbf{Processing:} Assign priority based on threat level, location, time of day, historical context
+    \item \textbf{Output:} Prioritized alert queue displayed to dispatchers
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{AM-3: Alert Notification}
+\begin{itemize}
+    \item \textbf{Description:} System shall send notifications to appropriate rangers
+    \item \textbf{Channels:} SMS, Email, Push notification (mobile app), In-app notification
+    \item \textbf{Processing:} Find nearest available rangers, send via multiple channels, track delivery status
+    \item \textbf{Output:} Notifications delivered to rangers with delivery confirmation
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{AM-4: Alert Assignment}
+\begin{itemize}
+    \item \textbf{Description:} Dispatchers shall assign alerts to specific rangers
+    \item \textbf{Inputs:} Alert ID, ranger ID(s)
+    \item \textbf{Processing:} Update alert status to "assigned", notify assigned rangers, record assignment
+    \item \textbf{Output:} Alert assigned, ranger receives assignment notification
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{AM-5: Alert Status Tracking}
+\begin{itemize}
+    \item \textbf{Description:} System shall track alert lifecycle
+    \item \textbf{States:} New, Assigned, Investigating, Resolved, False Alarm, Escalated
+    \item \textbf{Processing:} Update status with timestamps, maintain history, trigger notifications
+    \item \textbf{Output:} Alert history maintained with status transitions
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{AM-6: Alert Resolution}
+\begin{itemize}
+    \item \textbf{Description:} Rangers shall close alerts with resolution notes
+    \item \textbf{Inputs:} Alert ID, resolution type, notes, evidence (photos, etc.)
+    \item \textbf{Processing:} Mark alert as resolved, store outcome, link incident if applicable
+    \item \textbf{Output:} Alert closed with resolution details recorded
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\subsubsection{Ranger Management (RM)}
+
+\textbf{RM-1: Ranger Location Tracking}
+\begin{itemize}
+    \item \textbf{Description:} System shall track ranger GPS locations during patrols
+    \item \textbf{Inputs:} Ranger ID, latitude, longitude, timestamp, accuracy
+    \item \textbf{Processing:} Store location updates, display on dispatcher map in real-time
+    \item \textbf{Output:} Ranger position visible to dispatchers with last update timestamp
+    \item \textbf{Priority:} High
+\end{itemize}
+
+\textbf{RM-2: Patrol Route Planning}
+\begin{itemize}
+    \item \textbf{Description:} System shall allow planning patrol routes
+    \item \textbf{Inputs:} Start point, waypoints, end point, estimated time
+    \item \textbf{Processing:} Create route on map, calculate distance and duration, assign to ranger
+    \item \textbf{Output:} Patrol route created and stored
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{RM-3: Task Assignment}
+\begin{itemize}
+    \item \textbf{Description:} Managers shall assign tasks to rangers
+    \item \textbf{Inputs:} Task description, location, priority, assigned ranger(s), due date
+    \item \textbf{Processing:} Create task record, notify rangers, track completion
+    \item \textbf{Output:} Task created and assigned with notifications sent
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{RM-4: Patrol Log Recording}
+\begin{itemize}
+    \item \textbf{Description:} Rangers shall record patrol observations
+    \item \textbf{Inputs:} Timestamp, location, observations, photos, animal sightings
+    \item \textbf{Processing:} Store patrol log entry with geo-tagged information
+    \item \textbf{Output:} Patrol record saved for reporting and analysis
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{RM-5: Ranger Availability Status}
+\begin{itemize}
+    \item \textbf{Description:} Rangers shall update their availability status
+    \item \textbf{States:} Available, On Patrol, Responding to Alert, Off Duty
+    \item \textbf{Processing:} Update status in database, visible to dispatchers
+    \item \textbf{Output:} Ranger status updated and displayed to dispatch
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\subsubsection{Analytics and Reporting (AR)}
+
+\textbf{AR-1: Movement Pattern Visualization}
+\begin{itemize}
+    \item \textbf{Description:} System shall visualize animal movement patterns
+    \item \textbf{Inputs:} Animal ID(s), date range, visualization type
+    \item \textbf{Processing:} Aggregate location data, generate heat maps and path visualizations
+    \item \textbf{Output:} Movement pattern charts and maps
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{AR-2: Incident Trend Analysis}
+\begin{itemize}
+    \item \textbf{Description:} System shall analyze poaching incident trends
+    \item \textbf{Inputs:} Date range, incident types, geographic filter
+    \item \textbf{Processing:} Aggregate incident data, generate trend charts (time series, categories)
+    \item \textbf{Output:} Trend reports with graphs and statistics
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{AR-3: Hotspot Identification}
+\begin{itemize}
+    \item \textbf{Description:} System shall identify high-risk areas
+    \item \textbf{Inputs:} Historical incident data, time period
+    \item \textbf{Processing:} Perform spatial clustering analysis (DBSCAN or similar)
+    \item \textbf{Output:} Heat map of high-risk zones with risk scores
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{AR-4: Predictive Analytics}
+\begin{itemize}
+    \item \textbf{Description:} System shall predict future poaching risks
+    \item \textbf{Inputs:} Historical data, environmental factors, seasonal patterns
+    \item \textbf{Processing:} Run machine learning prediction models
+    \item \textbf{Output:} Risk predictions for areas and time periods
+    \item \textbf{Priority:} Low
+\end{itemize}
+
+\textbf{AR-5: Report Generation}
+\begin{itemize}
+    \item \textbf{Description:} System shall generate various reports
+    \item \textbf{Types:} Daily activity, weekly summary, monthly statistics, custom reports
+    \item \textbf{Formats:} PDF, Excel (XLSX), CSV
+    \item \textbf{Processing:} Query data, apply filters, generate formatted output
+    \item \textbf{Output:} Downloadable report file
+    \item \textbf{Priority:} Medium
+\end{itemize}
+
+\textbf{AR-6: Data Export}
+\begin{itemize}
+    \item \textbf{Description:} System shall allow exporting data for external analysis
+    \item \textbf{Inputs:} Data type (animals, alerts, incidents), filters, date range
+    \item \textbf{Processing:} Query database, format as requested (CSV, JSON, Excel)
+    \item \textbf{Output:} Downloadable data file
+    \item \textbf{Priority:} Low
+\end{itemize}
+
+\subsection{Use Case Model}
+
+\subsubsection{Use Case Diagram}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.9\textwidth}
+        \textbf{System-Level Use Case Diagram:}
+        \begin{verbatim}
+Actors:
+- Field Ranger
+- Alert Dispatcher  
+- Wildlife Analyst
+- System Administrator
+- Conservation Manager
+
+Main Use Cases:
+- UC-1: View Animal Locations
+- UC-2: Respond to Alert
+- UC-3: Assign Alert to Ranger
+- UC-4: Generate Reports
+- UC-5: Manage Users
+- UC-6: Log Patrol Activity
+- UC-7: Record Incident
+- UC-8: Analyze Movement Patterns
+- UC-9: Configure System
+- UC-10: Monitor Camera Traps
+        \end{verbatim}
+    \end{minipage}
+    \caption{WMPPS Use Case Overview}
+\end{figure}
+
+\subsubsection{UC-1: View Animal Locations}
+
+\begin{itemize}
+    \item \textbf{Author:} SDL Project Team
+    \item \textbf{Purpose:} Allow users to view current and historical animal locations on an interactive map
+    \item \textbf{Requirements Traceability:} WT-2, WT-3
+    \item \textbf{Priority:} High
+    \item \textbf{Preconditions:} 
+    \begin{itemize}
+        \item User is authenticated and authorized
+        \item At least one animal with GPS collar exists in system
+        \item GPS location data has been received
+    \end{itemize}
+    \item \textbf{Postconditions:} Animal locations are displayed on map with latest update timestamps
+    \item \textbf{Actors:} Field Ranger, Wildlife Analyst, Conservation Manager
+    \item \textbf{Flow of Events:}
+    \begin{enumerate}
+        \item User navigates to "Wildlife Tracking" page
+        \item System displays interactive map with animal locations
+        \item User can apply filters (species, individual animal, date range)
+        \item System updates map based on selected filters
+        \item User clicks on animal marker to view detailed information
+        \item System displays animal profile popup with photo, health status, last location time
+    \end{enumerate}
+    \item \textbf{Alternative Flow:}
+    \begin{itemize}
+        \item If no animals match filter criteria, system displays "No animals found" message
+        \item If GPS data is stale (> 24 hours), marker shows warning indicator
+        \item User can switch to satellite view or terrain view
+    \end{itemize}
+    \item \textbf{Exceptions:}
+    \begin{itemize}
+        \item Map service unavailable: Display cached data with offline indicator
+        \item Database connection error: Show error message and retry option
+    \end{itemize}
+    \item \textbf{Notes/Issues:} Map should be optimized for performance with large numbers of markers (1000+)
+\end{itemize}
+
+\subsubsection{UC-2: Respond to Alert}
+
+\begin{itemize}
+    \item \textbf{Author:} SDL Project Team
+    \item \textbf{Purpose:} Enable rangers to respond to assigned alerts and investigate potential poaching incidents
+    \item \textbf{Requirements Traceability:} AM-4, AM-5, AM-6, PD-5
+    \item \textbf{Priority:} High
+    \item \textbf{Preconditions:}
+    \begin{itemize}
+        \item Ranger is authenticated with ranger role
+        \item Alert has been assigned to the ranger
+        \item Ranger has mobile device with GPS and camera
+    \end{itemize}
+    \item \textbf{Postconditions:}
+    \begin{itemize}
+        \item Alert status updated through investigation workflow
+        \item Ranger location tracked during response
+        \item Investigation details and evidence recorded
+        \item Alert resolved with outcome documented
+    \end{itemize}
+    \item \textbf{Actors:} Field Ranger
+    \item \textbf{Extends:} UC-7: Record Incident (if poaching confirmed)
+    \item \textbf{Flow of Events - Basic Flow:}
+    \begin{enumerate}
+        \item Ranger receives alert notification (SMS, push, in-app)
+        \item Ranger opens mobile app and views alert details
+        \item Ranger accepts assignment
+        \item System updates alert status to "Investigating"
+        \item System begins tracking ranger location
+        \item Ranger navigates to alert location using GPS
+        \item Ranger reports arrival at scene
+        \item System timestamps arrival
+        \item Ranger investigates and collects information
+        \item Ranger takes photos as evidence
+        \item Ranger records observations (text notes, voice)
+        \item Ranger determines outcome and selects resolution type
+        \item Ranger submits resolution with notes and evidence
+        \item System updates alert to "Resolved" status
+        \item System notifies dispatcher of resolution
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Decline Assignment:}
+    \begin{enumerate}
+        \item At step 3, ranger declines assignment
+        \item Ranger provides reason for declining
+        \item System marks assignment as declined
+        \item System notifies dispatcher to reassign
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Request Backup:}
+    \begin{enumerate}
+        \item At step 9, ranger determines scene is unsafe
+        \item Ranger requests backup via app
+        \item System generates backup request alert
+        \item System notifies nearest available rangers
+        \item Ranger waits at safe distance
+        \item Process continues when backup arrives
+    \end{enumerate}
+    \item \textbf{Alternative Flow - False Alarm:}
+    \begin{enumerate}
+        \item At step 12, ranger determines it's a false alarm
+        \item Ranger selects "False Alarm" resolution type
+        \item Ranger provides explanation
+        \item System marks alert as "False Alarm"
+        \item No incident record is created
+    \end{enumerate}
+    \item \textbf{Exceptions:}
+    \begin{itemize}
+        \item Network connectivity lost: App operates in offline mode, syncs when reconnected
+        \item GPS unavailable: Ranger manually enters location
+        \item Camera failure: Ranger can describe evidence textually
+    \end{itemize}
+    \item \textbf{Notes/Issues:}
+    \begin{itemize}
+        \item Response time should be tracked from assignment to arrival
+        \item Evidence photos should be geo-tagged automatically
+        \item Emergency SOS button must always be accessible
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{UC-3: Assign Alert to Ranger}
+
+\begin{itemize}
+    \item \textbf{Author:} SDL Project Team
+    \item \textbf{Purpose:} Allow dispatchers to assign alerts to appropriate rangers based on location and availability
+    \item \textbf{Requirements Traceability:} AM-4
+    \item \textbf{Priority:} High
+    \item \textbf{Preconditions:}
+    \begin{itemize}
+        \item User is authenticated with dispatcher or manager role
+        \item Alert exists with status "new" or "unassigned"
+        \item At least one ranger is available or on duty
+    \end{itemize}
+    \item \textbf{Postconditions:}
+    \begin{itemize}
+        \item Alert assigned to specific ranger
+        \item Alert status updated to "assigned"
+        \item Ranger receives assignment notification
+        \item Assignment recorded in system with timestamp
+    \end{itemize}
+    \item \textbf{Actors:} Alert Dispatcher, Conservation Manager
+    \item \textbf{Flow of Events - Basic Flow:}
+    \begin{enumerate}
+        \item Dispatcher views alert queue on dashboard
+        \item Dispatcher selects unassigned alert
+        \item System displays alert details with map location
+        \item System shows list of available rangers with distances from alert
+        \item Dispatcher reviews ranger availability and proximity
+        \item Dispatcher selects ranger for assignment
+        \item System confirms assignment
+        \item System updates alert status to "assigned"
+        \item System sends notification to assigned ranger (SMS, push, in-app)
+        \item System displays confirmation to dispatcher
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Auto-Assignment:}
+    \begin{enumerate}
+        \item Dispatcher selects "Auto-Assign" option
+        \item System calculates best ranger based on:
+        \begin{itemize}
+            \item Proximity to alert location
+            \item Current availability status
+            \item Current workload
+        \end{itemize}
+        \item System automatically assigns to optimal ranger
+        \item Process continues from step 8
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Team Assignment:}
+    \begin{enumerate}
+        \item At step 6, dispatcher selects multiple rangers
+        \item System creates team assignment
+        \item All selected rangers receive notification
+        \item One ranger is designated as team lead
+    \end{enumerate}
+    \item \textbf{Exceptions:}
+    \begin{itemize}
+        \item No rangers available: System suggests escalation or wait option
+        \item Selected ranger becomes unavailable: System notifies dispatcher to reassign
+        \item Notification delivery fails: System retries and logs failure
+    \end{itemize}
+    \item \textbf{Notes/Issues:}
+    \begin{itemize}
+        \item System should prioritize rangers who haven't been recently assigned
+        \item Distance calculation should consider terrain and road access
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{UC-4: Generate Reports}
+
+\begin{itemize}
+    \item \textbf{Author:} SDL Project Team
+    \item \textbf{Purpose:} Enable analysts and managers to generate custom reports with selected metrics and visualizations
+    \item \textbf{Requirements Traceability:} AR-5
+    \item \textbf{Priority:} Medium
+    \item \textbf{Preconditions:}
+    \begin{itemize}
+        \item User is authenticated with analyst or manager role
+        \item Sufficient historical data exists for reporting period
+    \end{itemize}
+    \item \textbf{Postconditions:}
+    \begin{itemize}
+        \item Report generated successfully
+        \item Report available for download
+        \item Report configuration saved (optional)
+    \end{itemize}
+    \item \textbf{Actors:} Wildlife Analyst, Conservation Manager
+    \item \textbf{Flow of Events - Basic Flow:}
+    \begin{enumerate}
+        \item User navigates to "Reports" section
+        \item System displays available report templates
+        \item User selects report type (e.g., "Monthly Incident Report")
+        \item System displays configuration form
+        \item User specifies date range (start date, end date)
+        \item User selects filters (location, species, incident types)
+        \item User chooses sections to include (summary, charts, detailed tables)
+        \item User selects visualizations (trend charts, pie charts, heat maps)
+        \item User chooses export format (PDF, Excel, CSV)
+        \item User clicks "Generate Report"
+        \item System validates configuration
+        \item System queues report generation job
+        \item System displays "Report generating..." message
+        \item System processes data in background
+        \item System generates charts and tables
+        \item System compiles final report document
+        \item System notifies user when complete (email, in-app)
+        \item User downloads generated report
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Scheduled Reports:}
+    \begin{enumerate}
+        \item At step 3, user selects "Schedule Report"
+        \item User configures report parameters
+        \item User sets schedule (daily, weekly, monthly)
+        \item User specifies recipients (email addresses)
+        \item System saves scheduled report configuration
+        \item System automatically generates and emails report at scheduled time
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Save Configuration:}
+    \begin{enumerate}
+        \item At step 10, user clicks "Save Configuration"
+        \item User provides configuration name
+        \item System saves report template for future use
+        \item User can later select saved configuration from list
+    \end{enumerate}
+    \item \textbf{Exceptions:}
+    \begin{itemize}
+        \item Invalid date range: System displays validation error
+        \item Insufficient data: System warns user and offers to continue or cancel
+        \item Report generation fails: System logs error and notifies user with retry option
+        \item Timeout (large reports): System continues processing and emails when complete
+    \end{itemize}
+    \item \textbf{Includes:} AR-6: Data Export (for raw data export)
+    \item \textbf{Notes/Issues:}
+    \begin{itemize}
+        \item Large reports (> 1000 pages) should be paginated or split
+        \item Charts should be high-resolution for printing
+        \item Reports should include generation timestamp and parameters
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{UC-5: Manage Users}
+
+\begin{itemize}
+    \item \textbf{Author:} SDL Project Team
+    \item \textbf{Purpose:} Allow administrators to create, modify, and delete user accounts
+    \item \textbf{Requirements Traceability:} UM-1, UM-3, UM-5
+    \item \textbf{Priority:} High
+    \item \textbf{Preconditions:}
+    \begin{itemize}
+        \item User is authenticated with administrator role
+    \end{itemize}
+    \item \textbf{Postconditions:}
+    \begin{itemize}
+        \item User accounts created, modified, or deleted
+        \item Changes logged in audit trail
+        \item Affected users notified (for create/modify)
+    \end{itemize}
+    \item \textbf{Actors:} System Administrator
+    \item \textbf{Flow of Events - Basic Flow (Create User):}
+    \begin{enumerate}
+        \item Admin navigates to "User Management"
+        \item System displays list of existing users
+        \item Admin clicks "Create New User"
+        \item System displays user creation form
+        \item Admin enters user details (email, full name, role, contact number)
+        \item Admin assigns role from dropdown
+        \item Admin sets initial status (active/inactive)
+        \item Admin clicks "Create User"
+        \item System validates inputs
+        \item System checks email uniqueness
+        \item System generates temporary password
+        \item System creates user account
+        \item System sends welcome email with login instructions
+        \item System displays success message with user details
+        \item System returns to user list
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Edit User:}
+    \begin{enumerate}
+        \item At step 3, admin clicks "Edit" on existing user
+        \item System displays user edit form with current data
+        \item Admin modifies user details or role
+        \item Admin clicks "Save Changes"
+        \item System validates changes
+        \item System updates user account
+        \item System notifies user of changes (if email changed)
+        \item System displays success message
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Delete/Deactivate User:}
+    \begin{enumerate}
+        \item At step 3, admin clicks "Delete" or "Deactivate" on user
+        \item System displays confirmation dialog
+        \item Admin confirms action
+        \item System checks for active assignments/sessions
+        \item System deactivates user account (soft delete preferred)
+        \item System invalidates active sessions
+        \item System logs deletion in audit trail
+        \item System displays success message
+    \end{enumerate}
+    \item \textbf{Alternative Flow - Reset Password:}
+    \begin{enumerate}
+        \item At step 3, admin clicks "Reset Password" on user
+        \item System generates new temporary password
+        \item System sends password reset email to user
+        \item System marks password as must-change-on-login
+        \item System displays success message
+    \end{enumerate}
+    \item \textbf{Exceptions:}
+    \begin{itemize}
+        \item Email already exists: Display error, suggest checking for existing account
+        \item Invalid email format: Display validation error
+        \item Email delivery fails: Display warning, allow admin to copy temporary password
+        \item Cannot delete user with active assignments: Display error with details
+    \end{itemize}
+    \item \textbf{Notes/Issues:}
+    \begin{itemize}
+        \item Prefer account deactivation over deletion for audit trail integrity
+        \item Admin should not be able to delete their own account
+        \item Password policy should be enforced (minimum length, complexity)
+    \end{itemize}
+\end{itemize}
+

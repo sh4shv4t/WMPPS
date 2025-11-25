@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database with PostGIS
+  db:
+    image: postgis/postgis:14-3.2
+    container_name: wmpps_db
+    environment:
+      POSTGRES_DB: wmpps_db
+      POSTGRES_USER: wmpps_user
+      POSTGRES_PASSWORD: wmpps_secure_pass_2025
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    ports:
+      - "5433:5432"
+    networks:
+      - wmpps_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wmpps_user -d wmpps_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: wmpps_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - wmpps_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Backend API
+  backend:
+    build:
+      context: ./src/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: wmpps_backend
+    environment:
+      FLASK_ENV: production
+      DATABASE_URL: postgresql://wmpps_user:wmpps_secure_pass_2025@db:5432/wmpps_db
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-jwt-secret}
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./src/backend:/app
+      - backend_uploads:/tmp/wmpps_uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - wmpps_network
+    command: python run.py
+
+  # Frontend
+  frontend:
+    build:
+      context: ./src/frontend
+      dockerfile: ../../docker/Dockerfile.frontend
+    container_name: wmpps_frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - wmpps_network
+    environment:
+      REACT_APP_API_URL: http://localhost:5001/api/v1
+
+  # Nginx Reverse Proxy (Optional - for production, disabled for now)
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: wmpps_nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - backend
+  #     - frontend
+  #   networks:
+  #     - wmpps_network
+  #   profiles:
+  #     - production
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_uploads:
+    driver: local
+
+networks:
+  wmpps_network:
+    driver: bridge
+

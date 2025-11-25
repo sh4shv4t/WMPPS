@@ -1,0 +1,5 @@
+Software 
+cd /home/krrish/Desktop/Project/SDL && docker compose up -d
+
+Documentation 
+cd /home/krrish/Desktop/Project/SDL && source venv-docs/bin/activate && mkdocs serve

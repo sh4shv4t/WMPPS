@@ -1,0 +1,253 @@
+\section{Other Requirements}
+
+\subsection{Legal and Licensing Requirements}
+
+\textbf{LR-1: Software Licensing}
+\begin{itemize}
+    \item All third-party open-source components must be properly licensed and attributed
+    \item System shall use permissive licenses (MIT, Apache 2.0, BSD) for maximum flexibility
+    \item GPL-licensed components should be avoided to prevent copyleft requirements
+    \item License compliance shall be verified before production deployment
+\end{itemize}
+
+\textbf{LR-2: Data Ownership and Usage}
+\begin{itemize}
+    \item Wildlife location data remains property of the conservation authority
+    \item System operators have no rights to use or share data without authorization
+    \item Terms of service must clearly define data ownership and usage rights
+    \item Data export capabilities must include watermarking for tracking
+\end{itemize}
+
+\textbf{LR-3: Liability and Warranty}
+\begin{itemize}
+    \item System is provided "as-is" with no warranty of fitness for specific purpose
+    \item Conservation authority acknowledges system is decision-support tool, not automated response
+    \item False negatives (missed detections) and false positives are inherent limitations
+    \item Service level agreements (SLA) shall define response times and remedies
+\end{itemize}
+
+\subsection{Environmental Requirements}
+
+\textbf{ER-1: Operating Environment}
+\begin{itemize}
+    \item Backend servers shall operate in temperature-controlled data center (18-27°C)
+    \item GPS collars shall function in extreme temperatures (-20°C to 50°C)
+    \item Camera traps shall be weather-resistant (IP65 rating minimum)
+    \item Mobile devices shall function in high-humidity tropical environments
+\end{itemize}
+
+\textbf{ER-2: Power Requirements}
+\begin{itemize}
+    \item Server infrastructure shall have uninterruptible power supply (UPS) for 30 minutes
+    \item Backup generator shall activate within 60 seconds of power loss
+    \item GPS collars shall have battery life of 12-24 months
+    \item Camera traps shall operate 6-12 months on batteries or solar power
+\end{itemize}
+
+\subsection{Internationalization and Localization}
+
+\textbf{IL-1: Language Support}
+\begin{itemize}
+    \item Initial release shall support English as primary language
+    \item Phase 2 shall add Swahili and French for East African deployment
+    \item Language switching shall not require application restart
+    \item All user-visible strings must be externalized for translation
+\end{itemize}
+
+\textbf{IL-2: Regional Customization}
+\begin{itemize}
+    \item Date/time formats shall adapt to locale (MM/DD/YYYY vs DD/MM/YYYY)
+    \item Coordinate display formats shall be configurable (decimal degrees, DMS, UTM)
+    \item Currency symbols and number formatting shall respect locale
+    \item Time zones shall be automatically detected and displayed correctly
+\end{itemize}
+
+\subsection{Accessibility Requirements}
+
+\textbf{AC-1: Visual Accessibility}
+\begin{itemize}
+    \item Interface shall meet WCAG 2.1 Level AA standards
+    \item Color contrast ratios shall meet accessibility guidelines (4.5:1 for normal text)
+    \item Color shall not be the only means of conveying information
+    \item Font sizes shall be adjustable (support browser zoom up to 200\%)
+\end{itemize}
+
+\textbf{AC-2: Keyboard Navigation}
+\begin{itemize}
+    \item All functions shall be accessible via keyboard alone
+    \item Tab order shall be logical and intuitive
+    \item Focus indicators shall be clearly visible
+    \item Keyboard shortcuts shall be provided for common actions
+\end{itemize}
+
+\textbf{AC-3: Screen Reader Support}
+\begin{itemize}
+    \item All images shall have alternative text descriptions
+    \item Forms shall have properly associated labels
+    \item ARIA attributes shall be used for complex widgets
+    \item Page structure shall use semantic HTML
+\end{itemize}
+
+\subsection{Training Requirements}
+
+\textbf{TR-1: Initial Training}
+\begin{itemize}
+    \item One-week training program for rangers covering mobile app usage
+    \item Two-day training for dispatchers on alert management and coordination
+    \item One-day training for analysts on reporting and analytics features
+    \item Half-day training for administrators on system configuration
+\end{itemize}
+
+\textbf{TR-2: Training Materials}
+\begin{itemize}
+    \item Printed user manuals in local languages
+    \item Video tutorials accessible online and offline
+    \item Hands-on exercises with test data
+    \item Quick reference cards for field rangers
+\end{itemize}
+
+\textbf{TR-3: Ongoing Support}
+\begin{itemize}
+    \item Quarterly refresher training sessions
+    \item Train-the-trainer program for sustainability
+    \item Help desk support during business hours
+    \item Online knowledge base with searchable articles
+\end{itemize}
+
+\subsection{Installation and Deployment Requirements}
+
+\textbf{ID-1: Deployment Environment}
+\begin{itemize}
+    \item System shall be deployed using Docker containers for consistency
+    \item Docker Compose shall orchestrate multi-container deployment
+    \item Production deployment shall use container orchestration (Kubernetes or Docker Swarm)
+    \item Deployment shall support rolling updates with zero downtime
+\end{itemize}
+
+\textbf{ID-2: Installation Process}
+\begin{itemize}
+    \item Installation shall be automated using scripts
+    \item System shall include health checks to verify successful installation
+    \item Database migrations shall run automatically during deployment
+    \item Configuration shall be environment-variable based (no hardcoded values)
+\end{itemize}
+
+\textbf{ID-3: Upgrade Procedures}
+\begin{itemize}
+    \item System shall support in-place upgrades without data loss
+    \item Database schema migrations shall be backward-compatible
+    \item Rollback procedures shall be documented and tested
+    \item Upgrade process shall include automated testing
+\end{itemize}
+
+\subsection{Maintenance Requirements}
+
+\textbf{MR-1: Routine Maintenance}
+\begin{itemize}
+    \item Monthly database optimization (VACUUM, index maintenance)
+    \item Weekly log file rotation and archival
+    \item Quarterly security updates and patching
+    \item Annual hardware refresh assessment
+\end{itemize}
+
+\textbf{MR-2: Monitoring and Alerts}
+\begin{itemize}
+    \item System health monitoring with automated alerts
+    \item Performance metrics dashboard for administrators
+    \item Log aggregation and analysis (ELK stack or similar)
+    \item Uptime monitoring with third-party service
+\end{itemize}
+
+\textbf{MR-3: Support and Troubleshooting}
+\begin{itemize}
+    \item Issue tracking system for bug reports and feature requests
+    \item Service level agreement (SLA) defining response times
+    \item Escalation procedures for critical issues
+    \item Regular system health reports to stakeholders
+\end{itemize}
+
+\subsection{Future Enhancements}
+
+The following features are planned for future releases but not included in initial deployment:
+
+\textbf{FE-1: Advanced AI Features}
+\begin{itemize}
+    \item Automatic species identification from camera images with 95\%+ accuracy
+    \item Predictive modeling for poaching risk based on historical patterns
+    \item Behavioral analysis of animal movement to detect stress indicators
+    \item Anomaly detection for unusual group formations or migrations
+\end{itemize}
+
+\textbf{FE-2: Enhanced Mobility}
+\begin{itemize}
+    \item Native mobile apps for iOS and Android
+    \item Offline-first architecture with robust synchronization
+    \item Augmented reality (AR) for field navigation
+    \item Wearable device integration (smartwatch alerts)
+\end{itemize}
+
+\textbf{FE-3: Integration Capabilities}
+\begin{itemize}
+    \item Integration with national wildlife databases
+    \item API access for third-party conservation applications
+    \item Integration with law enforcement systems for incident reporting
+    \item Drone integration for aerial surveillance
+\end{itemize}
+
+\textbf{FE-4: Advanced Analytics}
+\begin{itemize}
+    \item Machine learning models for poaching prediction
+    \item Social network analysis of poaching gangs
+    \item Climate and environmental factor correlation
+    \item Economic impact analysis of conservation efforts
+\end{itemize}
+
+\subsection{Project Management Requirements}
+
+\textbf{PM-1: Development Methodology}
+\begin{itemize}
+    \item Project shall follow Agile methodology with 2-week sprints
+    \item Daily stand-up meetings for team synchronization
+    \item Sprint planning and retrospective meetings
+    \item Continuous integration and delivery (CI/CD) practices
+\end{itemize}
+
+\textbf{PM-2: Quality Assurance}
+\begin{itemize}
+    \item Code reviews required for all pull requests
+    \item Automated testing in CI/CD pipeline
+    \item User acceptance testing (UAT) before production release
+    \item Security audits before major releases
+\end{itemize}
+
+\textbf{PM-3: Risk Management}
+\begin{itemize}
+    \item Risk register maintained and reviewed monthly
+    \item Contingency plans for high-impact risks
+    \item Regular stakeholder communication on project status
+    \item Issue tracking and resolution process
+\end{itemize}
+
+\textbf{PM-4: Configuration Management}
+\begin{itemize}
+    \item Version control using Git with branching strategy
+    \item Semantic versioning for releases
+    \item Change control process for production systems
+    \item Documentation of all configuration changes
+\end{itemize}
+
+\subsection{Glossary of Additional Terms}
+
+\begin{itemize}
+    \item \textbf{COCOMO:} Constructive Cost Model - Software cost estimation model
+    \item \textbf{CI/CD:} Continuous Integration/Continuous Delivery - Automated software delivery process
+    \item \textbf{SLA:} Service Level Agreement - Commitment between service provider and client
+    \item \textbf{RPO:} Recovery Point Objective - Maximum acceptable data loss in time
+    \item \textbf{RTO:} Recovery Time Objective - Maximum acceptable downtime
+    \item \textbf{WCAG:} Web Content Accessibility Guidelines - Web accessibility standards
+    \item \textbf{ARIA:} Accessible Rich Internet Applications - Accessibility specification
+    \item \textbf{PWA:} Progressive Web App - Web applications with app-like experience
+    \item \textbf{ORM:} Object-Relational Mapping - Database abstraction technique
+    \item \textbf{SOLID:} Software design principles (Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion)
+\end{itemize}
+

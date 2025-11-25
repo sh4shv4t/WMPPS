@@ -1,0 +1,309 @@
+\section*{Appendix B – Group Log}
+\addcontentsline{toc}{section}{Appendix B – Group Log}
+
+This appendix documents the project activities, team meetings, and development milestones throughout the Software Requirements Specification development process.
+
+\subsection*{B.1 Project Timeline and Milestones}
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{7cm}|}
+\hline
+\textbf{Date} & \textbf{Milestone} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Date} & \textbf{Milestone} & \textbf{Description} \\
+\hline
+\endhead
+
+Week 1 & Project Kickoff & Initial project requirements gathering, team formation, and role assignment \\
+\hline
+Week 2 & Domain Research & Research on wildlife conservation, anti-poaching technologies, and existing systems \\
+\hline
+Week 3 & Requirements Analysis & Conducted stakeholder analysis and identified functional/non-functional requirements \\
+\hline
+Week 4 & System Architecture & Designed high-level system architecture using layered approach \\
+\hline
+Week 5 & Database Design & Created comprehensive database schema with PostGIS spatial extensions \\
+\hline
+Week 6 & UML Modeling & Developed use case, class, sequence, and activity diagrams \\
+\hline
+Week 7 & SRS Documentation & Compiled all documentation into IEEE 830-compliant SRS format \\
+\hline
+Week 8 & Implementation & Developed production-ready prototype with full-stack implementation \\
+\hline
+Week 9 & Testing \& Deployment & System testing, Docker containerization, and deployment setup \\
+\hline
+Week 10 & Final Review & Document review, corrections, and final submission preparation \\
+\hline
+\end{longtable}
+
+\subsection*{B.2 Team Meetings Log}
+
+\begin{longtable}{|p{2.5cm}|p{2cm}|p{2.5cm}|p{6.5cm}|}
+\hline
+\textbf{Date} & \textbf{Duration} & \textbf{Attendees} & \textbf{Discussion Topics \& Decisions} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Date} & \textbf{Duration} & \textbf{Attendees} & \textbf{Discussion Topics \& Decisions} \\
+\hline
+\endhead
+
+October 1, 2025 & 2 hours & All Members & Initial project briefing, reviewed project requirements, discussed potential system scope, assigned research tasks \\
+\hline
+October 3, 2025 & 1.5 hours & All Members & Presented research findings on wildlife conservation technologies, discussed GPS collar protocols and camera trap systems \\
+\hline
+October 5, 2025 & 2 hours & All Members & Requirements elicitation session, identified key stakeholders (rangers, analysts, managers), prioritized features \\
+\hline
+October 7, 2025 & 1 hour & All Members & Reviewed functional requirements, discussed alert prioritization algorithms, defined user roles \\
+\hline
+October 9, 2025 & 2 hours & All Members & System architecture discussion, decided on MVC pattern with microservices-inspired modules, selected technology stack \\
+\hline
+October 11, 2025 & 1.5 hours & All Members & Database design session, created entity-relationship diagram, discussed spatial data requirements \\
+\hline
+October 13, 2025 & 2 hours & All Members & UML modeling workshop, developed use case diagrams for main system functions \\
+\hline
+October 15, 2025 & 1.5 hours & All Members & Sequence diagram development for critical workflows (alert handling, GPS processing) \\
+\hline
+October 17, 2025 & 1 hour & All Members & Activity diagram creation for patrol planning and incident reporting \\
+\hline
+October 19, 2025 & 2 hours & All Members & Non-functional requirements discussion, defined performance targets, security requirements \\
+\hline
+October 21, 2025 & 1.5 hours & All Members & SRS document structure review, assigned sections for detailed writing \\
+\hline
+October 23, 2025 & 2 hours & All Members & Implementation planning, Docker setup, backend API design \\
+\hline
+October 25, 2025 & 2 hours & All Members & Frontend development planning, Material-UI theme design, component architecture \\
+\hline
+October 27, 2025 & 1 hour & All Members & Progress review, database schema implementation, seed data creation \\
+\hline
+October 29, 2025 & 1.5 hours & All Members & Testing strategy discussion, defined test cases for critical workflows \\
+\hline
+October 31, 2025 & 2 hours & All Members & Deployment preparation, Docker Compose configuration, environment setup \\
+\hline
+November 2, 2025 & 1 hour & All Members & Document review session, identified gaps and areas needing elaboration \\
+\hline
+November 4, 2025 & 1.5 hours & All Members & Final SRS compilation, LaTeX formatting, consistency check \\
+\hline
+November 6, 2025 & 1 hour & All Members & Final review and proofreading, submission preparation \\
+\hline
+\end{longtable}
+
+\subsection*{B.3 Individual Contributions}
+
+\begin{longtable}{|p{3.5cm}|p{10.5cm}|}
+\hline
+\textbf{Team Member} & \textbf{Contributions} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Team Member} & \textbf{Contributions} \\
+\hline
+\endhead
+
+SDL Project Team & 
+\begin{itemize}[leftmargin=*,nosep]
+    \item Requirements gathering and analysis
+    \item System architecture design and documentation
+    \item Database schema design with PostGIS spatial extensions
+    \item UML diagram development (use case, class, sequence, activity)
+    \item Backend implementation using Python Flask
+    \item Frontend development using React and Material-UI
+    \item API design and RESTful endpoint implementation
+    \item Authentication and authorization system (JWT, RBAC)
+    \item Docker containerization and deployment configuration
+    \item Testing and quality assurance
+    \item SRS document compilation and formatting
+    \item Documentation in LaTeX following IEEE 830 standards
+\end{itemize} \\
+\hline
+\end{longtable}
+
+\subsection*{B.4 Development Activities}
+
+\textbf{Requirements Engineering:}
+\begin{itemize}
+    \item Conducted stakeholder analysis to identify user roles and needs
+    \item Performed domain research on wildlife conservation technologies
+    \item Analyzed existing systems (SMART Conservation Software)
+    \item Elicited functional requirements through interviews and research
+    \item Defined non-functional requirements for performance, security, usability
+    \item Prioritized requirements using MoSCoW method
+    \item Created requirements traceability matrix
+\end{itemize}
+
+\textbf{System Design:}
+\begin{itemize}
+    \item Designed layered MVC architecture with clear separation of concerns
+    \item Created comprehensive database schema with 18+ tables
+    \item Designed RESTful API with versioning (/api/v1/)
+    \item Developed user interface mockups and wireframes
+    \item Planned security architecture with encryption and authentication
+    \item Designed scalability strategy with horizontal scaling support
+\end{itemize}
+
+\textbf{UML Modeling:}
+\begin{itemize}
+    \item Created system-level use case diagram with 10+ use cases
+    \item Developed detailed class diagrams showing relationships and methods
+    \item Designed sequence diagrams for 6 critical workflows
+    \item Created activity diagrams for complex processes
+    \item Validated diagrams against requirements for completeness
+\end{itemize}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Implemented backend using Python Flask framework
+    \item Developed PostgreSQL database with PostGIS spatial extensions
+    \item Created RESTful API with 30+ endpoints
+    \item Implemented JWT authentication and RBAC authorization
+    \item Developed React frontend with Material-UI components
+    \item Created responsive, mobile-friendly user interface
+    \item Implemented real-time updates using WebSocket
+    \item Containerized application using Docker
+    \item Created Docker Compose orchestration for deployment
+\end{itemize}
+
+\textbf{Testing and Validation:}
+\begin{itemize}
+    \item Performed unit testing of backend services
+    \item Conducted integration testing of API endpoints
+    \item Tested frontend components and user workflows
+    \item Validated spatial queries and geofencing logic
+    \item Tested authentication and authorization mechanisms
+    \item Performed cross-browser compatibility testing
+    \item Validated responsive design on multiple screen sizes
+\end{itemize}
+
+\textbf{Documentation:}
+\begin{itemize}
+    \item Compiled comprehensive SRS document following IEEE 830 standard
+    \item Created architecture and database design documents
+    \item Developed UML diagrams using PlantUML
+    \item Wrote API documentation
+    \item Created user manuals and quick start guides
+    \item Formatted documents in LaTeX for professional presentation
+\end{itemize}
+
+\subsection*{B.5 Challenges and Solutions}
+
+\begin{longtable}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Challenge} & \textbf{Solution} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Challenge} & \textbf{Solution} \\
+\hline
+\endhead
+
+Complex spatial data requirements & Adopted PostgreSQL with PostGIS extension for native spatial support, providing ST\_Contains, ST\_Distance, and other geospatial functions \\
+\hline
+Real-time alert delivery & Implemented WebSocket for push notifications combined with SMS/email for redundancy \\
+\hline
+Mobile offline capabilities & Designed offline-first architecture with local storage and synchronization when connectivity restored \\
+\hline
+Scalability for large datasets & Implemented database indexing strategy, caching layer (Redis), and horizontal scaling architecture \\
+\hline
+Security of sensitive location data & Applied encryption at rest and in transit, role-based access control, and audit logging \\
+\hline
+Integration with diverse hardware & Designed flexible adapter pattern for different GPS collar and camera protocols \\
+\hline
+User interface complexity & Used Material-UI component library for consistent, professional design and faster development \\
+\hline
+Development time constraints & Prioritized features using MoSCoW method, focused on MVP for initial release \\
+\hline
+Testing spatial queries & Created comprehensive test dataset with known coordinates and geofences for validation \\
+\hline
+Documentation consistency & Used LaTeX templates and automated documentation generation where possible \\
+\hline
+\end{longtable}
+
+\subsection*{B.6 Lessons Learned}
+
+\begin{itemize}
+    \item \textbf{Requirements Clarity:} Early and detailed requirements gathering significantly reduced rework later in development
+    \item \textbf{Modular Design:} Layered architecture and separation of concerns made development more manageable and testable
+    \item \textbf{Spatial Data:} PostGIS proved invaluable for handling geographic queries; native spatial support far superior to manual calculations
+    \item \textbf{Security First:} Incorporating security requirements from the beginning is much easier than retrofitting
+    \item \textbf{UML Value:} Visual diagrams greatly improved team understanding and communication with stakeholders
+    \item \textbf{Technology Selection:} Choosing mature, well-documented frameworks (Flask, React, PostgreSQL) accelerated development
+    \item \textbf{Docker Benefits:} Containerization simplified deployment and ensured consistency across environments
+    \item \textbf{API Design:} RESTful design with versioning provides flexibility for future enhancements
+    \item \textbf{Testing Importance:} Early testing of spatial queries and authentication prevented major issues later
+    \item \textbf{Documentation:} Continuous documentation throughout development is more efficient than end-of-project documentation
+\end{itemize}
+
+\subsection*{B.7 Future Work and Recommendations}
+
+\begin{itemize}
+    \item Implement advanced machine learning models for predictive poaching risk analysis
+    \item Develop native mobile applications (iOS, Android) for enhanced offline capabilities
+    \item Integrate with national wildlife databases for broader ecosystem monitoring
+    \item Implement drone integration for aerial surveillance and rapid response
+    \item Enhance AI capabilities for automatic species identification with higher accuracy
+    \item Develop real-time collaboration features for multi-ranger coordination
+    \item Implement advanced analytics with climate and environmental correlations
+    \item Create public-facing dashboard for transparency (with appropriate data anonymization)
+    \item Expand language support for wider geographic deployment
+    \item Develop integration APIs for third-party conservation tools
+\end{itemize}
+
+\subsection*{B.8 Project Metrics}
+
+\begin{longtable}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+\endhead
+
+Total Project Duration & 10 weeks \\
+\hline
+Total Team Hours & Approximately 400 hours \\
+\hline
+Number of Requirements & 40+ functional, 25+ non-functional \\
+\hline
+UML Diagrams Created & 15+ diagrams (use case, class, sequence, activity) \\
+\hline
+Database Tables & 18 tables with spatial support \\
+\hline
+API Endpoints & 30+ RESTful endpoints \\
+\hline
+Lines of Code (Backend) & Approximately 5,000 lines Python \\
+\hline
+Lines of Code (Frontend) & Approximately 8,000 lines JavaScript/React \\
+\hline
+Test Cases & 50+ unit and integration tests \\
+\hline
+Documentation Pages & 100+ pages (SRS, architecture, database design) \\
+\hline
+Docker Containers & 5 containers (database, backend, frontend, Redis, nginx) \\
+\hline
+\end{longtable}
+
+\subsection*{B.9 References to Project Artifacts}
+
+\begin{itemize}
+    \item Source Code Repository: \texttt{/home/krrish/Desktop/Project/SDL/src/}
+    \item Documentation: \texttt{/home/krrish/Desktop/Project/SDL/documentation/}
+    \item UML Diagrams: \texttt{/home/krrish/Desktop/Project/SDL/documentation/02\_UML\_Diagrams/}
+    \item Database Schema: \texttt{/home/krrish/Desktop/Project/SDL/database/schema.sql}
+    \item Docker Configuration: \texttt{/home/krrish/Desktop/Project/SDL/docker-compose.yml}
+    \item API Documentation: \texttt{/home/krrish/Desktop/Project/SDL/docs/}
+    \item Test Suite: \texttt{/home/krrish/Desktop/Project/SDL/src/backend/tests/}
+\end{itemize}
+
+\vspace{1cm}
+
+\noindent
+\textit{This Software Requirements Specification document represents the culmination of extensive research, design, and development efforts. It demonstrates comprehensive application of Software Development Life Cycle (SDLC) principles, UML modeling techniques, and software engineering best practices learned in the SDL course.}
+

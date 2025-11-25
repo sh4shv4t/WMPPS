@@ -1,0 +1,288 @@
+\section*{Appendix A – Data Dictionary}
+\addcontentsline{toc}{section}{Appendix A – Data Dictionary}
+
+This data dictionary provides a comprehensive reference for all data elements, variables, states, and entities used in the Wildlife Monitoring and Poaching Prevention System.
+
+\subsection*{A.1 Constants}
+
+\begin{longtable}{|p{4cm}|p{3cm}|p{7cm}|}
+\hline
+\textbf{Constant Name} & \textbf{Value} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Constant Name} & \textbf{Value} & \textbf{Description} \\
+\hline
+\endhead
+
+MAX\_LOGIN\_ATTEMPTS & 5 & Maximum failed login attempts before account lockout \\
+\hline
+LOCKOUT\_DURATION & 15 minutes & Duration of account lockout after max failed attempts \\
+\hline
+SESSION\_TIMEOUT & 30 minutes & Session expiration time after inactivity \\
+\hline
+JWT\_EXPIRY & 30 minutes & Access token expiration time \\
+\hline
+REFRESH\_TOKEN\_EXPIRY & 7 days & Refresh token expiration time \\
+\hline
+GPS\_UPDATE\_INTERVAL & 30 minutes & Default GPS collar transmission interval \\
+\hline
+ALERT\_DELIVERY\_TIMEOUT & 10 seconds & Maximum time for alert notification delivery \\
+\hline
+API\_RATE\_LIMIT & 100 req/min & Maximum API requests per minute per user \\
+\hline
+MAX\_FILE\_UPLOAD\_SIZE & 10 MB & Maximum size for file uploads \\
+\hline
+IMAGE\_COMPRESSION\_QUALITY & 80\% & JPEG compression quality for stored images \\
+\hline
+BACKUP\_RETENTION\_DAYS & 90 days & How long to keep backup files \\
+\hline
+AUDIT\_LOG\_RETENTION & 7 years & Duration to maintain audit logs \\
+\hline
+\end{longtable}
+
+\subsection*{A.2 State Variables and Enumerations}
+
+\begin{longtable}{|p{4cm}|p{3cm}|p{7cm}|}
+\hline
+\textbf{Variable/Entity} & \textbf{Possible States} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Variable/Entity} & \textbf{Possible States} & \textbf{Description} \\
+\hline
+\endhead
+
+User Status & active, inactive, suspended & Current status of user account \\
+\hline
+Animal Status & active, inactive, deceased, relocated & Current status of tracked animal \\
+\hline
+Alert Status & new, assigned, investigating, resolved, false\_alarm, escalated & Current state in alert lifecycle \\
+\hline
+Alert Priority & critical, high, medium, low & Urgency level of alert \\
+\hline
+Alert Type & gunshot, human\_detection, geofence\_breach, movement\_anomaly, camera\_failure & Source/type of alert \\
+\hline
+Incident Type & poaching, intrusion\_attempt, animal\_injury, property\_damage, other & Classification of incident \\
+\hline
+Incident Severity & critical, high, medium, low & Impact level of incident \\
+\hline
+Ranger Availability & available, on\_patrol, responding, off\_duty & Current ranger operational status \\
+\hline
+Assignment Status & pending, accepted, declined, cancelled & Status of alert assignment \\
+\hline
+Notification Channel & sms, email, push, in\_app & Method of notification delivery \\
+\hline
+Notification Status & pending, sent, delivered, failed, read & Delivery status of notification \\
+\hline
+Task Status & pending, in\_progress, completed, cancelled & Current status of assigned task \\
+\hline
+Camera Status & active, inactive, maintenance, lost, damaged & Operational status of camera trap \\
+\hline
+Processing Status & pending, processing, completed, failed & Status of image analysis \\
+\hline
+Detection Type & animal, human, vehicle, weapon, unknown & Type of object detected in image \\
+\hline
+Resolution Type & threat\_neutralized, false\_alarm, animal\_recovered, suspect\_apprehended, ongoing & Type of alert resolution \\
+\hline
+\end{longtable}
+
+\subsection*{A.3 Input Variables}
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2cm}|p{5.5cm}|}
+\hline
+\textbf{Input Name} & \textbf{Data Type} & \textbf{Source} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Input Name} & \textbf{Data Type} & \textbf{Source} & \textbf{Description} \\
+\hline
+\endhead
+
+gps\_latitude & Decimal(10,8) & GPS Collar & Animal latitude coordinate (-90 to 90) \\
+\hline
+gps\_longitude & Decimal(11,8) & GPS Collar & Animal longitude coordinate (-180 to 180) \\
+\hline
+gps\_timestamp & DateTime & GPS Collar & Time of GPS location reading \\
+\hline
+gps\_altitude & Decimal(10,2) & GPS Collar & Altitude in meters \\
+\hline
+gps\_accuracy & Decimal(10,2) & GPS Collar & Location accuracy in meters \\
+\hline
+collar\_battery & Integer & GPS Collar & Collar battery level (0-100\%) \\
+\hline
+camera\_image & Binary/File & Camera Trap & Captured JPEG image \\
+\hline
+camera\_timestamp & DateTime & Camera Trap & Image capture time \\
+\hline
+user\_email & String(255) & User Input & Email for authentication \\
+\hline
+user\_password & String & User Input & Password (hashed before storage) \\
+\hline
+alert\_description & Text & System/User & Description of alert or incident \\
+\hline
+ranger\_location & Point & Mobile App & Current ranger GPS location \\
+\hline
+patrol\_notes & Text & Mobile App & Ranger observations during patrol \\
+\hline
+evidence\_photo & Binary/File & Mobile App & Photo evidence of incident \\
+\hline
+\end{longtable}
+
+\subsection*{A.4 Output Variables}
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2cm}|p{5.5cm}|}
+\hline
+\textbf{Output Name} & \textbf{Data Type} & \textbf{Destination} & \textbf{Description} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Output Name} & \textbf{Data Type} & \textbf{Destination} & \textbf{Description} \\
+\hline
+\endhead
+
+jwt\_token & String & Client & Authentication token for API access \\
+\hline
+alert\_notification & JSON & SMS/Email/Push & Alert details sent to rangers \\
+\hline
+animal\_marker & JSON & Web UI & Animal location marker for map \\
+\hline
+detection\_result & JSON & Database & AI detection results with confidence \\
+\hline
+report\_file & PDF/Excel & Client & Generated report download \\
+\hline
+dashboard\_stats & JSON & Web UI & Dashboard metrics and statistics \\
+\hline
+api\_response & JSON & Client & Standard API response format \\
+\hline
+error\_message & String & Client & User-friendly error description \\
+\hline
+success\_message & String & Client & Operation confirmation message \\
+\hline
+\end{longtable}
+
+\subsection*{A.5 Database Entities}
+
+\begin{longtable}{|p{3cm}|p{11cm}|}
+\hline
+\textbf{Entity Name} & \textbf{Description and Key Attributes} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Entity Name} & \textbf{Description and Key Attributes} \\
+\hline
+\endhead
+
+users & System users. Attributes: user\_id (PK), email, password\_hash, full\_name, role\_id (FK), status, created\_at \\
+\hline
+roles & User roles. Attributes: role\_id (PK), role\_name, description, is\_active \\
+\hline
+species & Wildlife species. Attributes: species\_id (PK), common\_name, scientific\_name, conservation\_status \\
+\hline
+animals & Tracked animals. Attributes: animal\_id (PK), species\_id (FK), name, collar\_id, age, sex, status \\
+\hline
+gps\_locations & GPS location records. Attributes: location\_id (PK), animal\_id (FK), latitude, longitude, timestamp, location\_geom (spatial) \\
+\hline
+geofences & Geographic boundaries. Attributes: geofence\_id (PK), name, boundary (polygon), fence\_type, is\_active \\
+\hline
+alerts & System alerts. Attributes: alert\_id (PK), alert\_type, priority, status, location (point), description, created\_at \\
+\hline
+alert\_assignments & Alert-to-ranger assignments. Attributes: assignment\_id (PK), alert\_id (FK), ranger\_id (FK), status, assigned\_at \\
+\hline
+notifications & Notification delivery records. Attributes: notification\_id (PK), user\_id (FK), alert\_id (FK), channel, delivery\_status \\
+\hline
+rangers & Ranger profiles. Attributes: ranger\_id (PK), user\_id (FK), badge\_number, assigned\_area (polygon), availability\_status \\
+\hline
+patrol\_logs & Patrol activity records. Attributes: log\_id (PK), ranger\_id (FK), start\_time, end\_time, observations \\
+\hline
+incidents & Poaching incidents. Attributes: incident\_id (PK), incident\_type, location (point), severity, reported\_by (FK), status \\
+\hline
+evidence & Incident evidence. Attributes: evidence\_id (PK), incident\_id (FK), evidence\_type, file\_path, collected\_by (FK) \\
+\hline
+camera\_traps & Camera trap devices. Attributes: camera\_id (PK), location (point), battery\_level, status, last\_communication \\
+\hline
+camera\_images & Captured images. Attributes: image\_id (PK), camera\_id (FK), file\_path, captured\_at, processed \\
+\hline
+detections & AI detection results. Attributes: detection\_id (PK), image\_id (FK), detection\_type, species\_id (FK), confidence \\
+\hline
+tasks & Assigned tasks. Attributes: task\_id (PK), title, assigned\_to (FK), priority, status, due\_date \\
+\hline
+audit\_logs & System audit trail. Attributes: log\_id (PK), user\_id (FK), action, resource, timestamp, changes (JSON) \\
+\hline
+\end{longtable}
+
+\subsection*{A.6 Functional Requirements Reference}
+
+\begin{longtable}{|p{2.5cm}|p{11.5cm}|}
+\hline
+\textbf{Requirement ID} & \textbf{Related Data Elements} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Requirement ID} & \textbf{Related Data Elements} \\
+\hline
+\endhead
+
+UM-1 & users.email, users.password\_hash, users.full\_name, roles.role\_id \\
+\hline
+UM-2 & users.email, users.password\_hash, jwt\_token, sessions \\
+\hline
+WT-1 & gps\_locations.latitude, gps\_locations.longitude, gps\_locations.timestamp, animals.animal\_id \\
+\hline
+WT-2 & animals, gps\_locations, species, animal\_marker output \\
+\hline
+WT-4 & geofences.boundary, gps\_locations.location\_geom, alerts \\
+\hline
+PD-2 & camera\_images, detections.detection\_type, detections.confidence \\
+\hline
+AM-1 & alerts.alert\_type, alerts.priority, alerts.location, alerts.source\_type \\
+\hline
+AM-3 & notifications, alert\_notification output, ranger contact information \\
+\hline
+AM-4 & alert\_assignments, alerts.status, rangers.ranger\_id \\
+\hline
+RM-1 & rangers.current\_location, ranger\_location input, timestamp \\
+\hline
+RM-4 & patrol\_logs, patrol\_notes input, patrol\_log\_photos, patrol\_log\_locations \\
+\hline
+AR-5 & All entities, report\_file output, dashboard\_stats output \\
+\hline
+\end{longtable}
+
+\subsection*{A.7 API Endpoints Data Flow}
+
+\begin{longtable}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Endpoint} & \textbf{Input/Output Data} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Endpoint} & \textbf{Input/Output Data} \\
+\hline
+\endhead
+
+POST /auth/login & Input: email, password; Output: jwt\_token, user data \\
+\hline
+GET /animals & Input: filters (species, status); Output: array of animal objects \\
+\hline
+POST /animals/:id/locations & Input: latitude, longitude, timestamp; Output: location\_id \\
+\hline
+GET /alerts & Input: filters (status, priority, date); Output: array of alert objects \\
+\hline
+POST /alerts/:id/assign & Input: ranger\_id; Output: assignment confirmation \\
+\hline
+POST /rangers/:id/location & Input: latitude, longitude; Output: location updated \\
+\hline
+GET /analytics/dashboard & Input: date range; Output: dashboard\_stats JSON \\
+\hline
+POST /incidents & Input: incident details, location, evidence files; Output: incident\_id \\
+\hline
+\end{longtable}
+

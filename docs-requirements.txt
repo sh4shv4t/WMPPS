@@ -1,0 +1,20 @@
+# Documentation Build Requirements
+# Install with: pip install -r docs-requirements.txt
+
+# Core
+mkdocs>=1.5.3
+mkdocs-material>=9.4.0
+
+# Plugins
+mkdocs-minify-plugin>=0.7.1
+mkdocs-git-revision-date-localized-plugin>=1.2.1
+
+# PlantUML support
+plantuml-markdown>=3.9.2
+
+# Python Markdown Extensions
+pymdown-extensions>=10.3
+
+# Additional utilities
+Pygments>=2.16.1
+

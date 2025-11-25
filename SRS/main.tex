@@ -1,0 +1,108 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{float}
+\usepackage{parskip}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{WMPPS - SRS v1.0}
+\lhead{Wildlife Monitoring and Poaching Prevention System}
+\rfoot{Page \thepage}
+
+% Title formatting
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={WMPPS SRS},
+    pdfpagemode=FullScreen,
+}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries Software Requirements Specification\par}
+    \vspace{0.5cm}
+    {\LARGE for\par}
+    \vspace{0.5cm}
+    {\Huge\bfseries Wildlife Monitoring and Poaching Prevention System\par}
+    \vspace{0.5cm}
+    {\LARGE (WMPPS)\par}
+    \vspace{1cm}
+    {\Large Version 1.0\par}
+    \vspace{2cm}
+    
+    {\Large\bfseries Prepared by\par}
+    \vspace{0.5cm}
+    
+    \begin{tabular}{ll}
+        \textbf{Group Name:} & SDL Project Team \\
+        \textbf{Member 1:} & Krrish \\
+        \textbf{Student \#:} & --- \\
+        \textbf{E-mail:} & --- \\
+    \end{tabular}
+    
+    \vspace{2cm}
+    
+    \begin{tabular}{ll}
+        \textbf{Instructor:} & --- \\
+        \textbf{Course:} & Software Development Life Cycle (SDL) \\
+        \textbf{Lab Section:} & --- \\
+        \textbf{Teaching Assistant:} & --- \\
+        \textbf{Date:} & October 7, 2025 \\
+    \end{tabular}
+    
+    \vfill
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\newpage
+
+% Revision History
+\section*{Revisions}
+\addcontentsline{toc}{section}{Revisions}
+
+\begin{longtable}{|p{2cm}|p{3cm}|p{7cm}|p{2.5cm}|}
+\hline
+\textbf{Version} & \textbf{Primary Author(s)} & \textbf{Description of Version} & \textbf{Date Completed} \\
+\hline
+1.0 & SDL Project Team & Initial SRS document for Wildlife Monitoring and Poaching Prevention System & October 7, 2025 \\
+\hline
+\end{longtable}
+
+\newpage
+
+% Include chapters
+\input{chapters/01_introduction}
+\input{chapters/02_overall_description}
+\input{chapters/03_specific_requirements}
+\input{chapters/04_non_functional_requirements}
+\input{chapters/05_other_requirements}
+\input{chapters/appendix_a_data_dictionary}
+\input{chapters/appendix_b_group_log}
+
+\end{document}
+
